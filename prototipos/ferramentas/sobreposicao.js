@@ -1,0 +1,8 @@
+// acha seção cujo conteúdo invade a próxima e rolagem lateral; use com medir.mjs
+(async()=>{await document.fonts.ready;await new Promise(r=>setTimeout(r,400));
+ const out=[];const secs=[...document.querySelectorAll('main > section, footer')];
+ for(const s of secs){const r=s.getBoundingClientRect();let max=0,who='';for(const e of s.querySelectorAll('*')){if(!e.getClientRects().length)continue;const c=getComputedStyle(e);if(c.visibility==='hidden'||c.display==='contents')continue;const txt=[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim());if(!txt&&e.tagName!=='IMG'&&!e.matches('.btn,.frame,.panel,.tile__media,.hero__media'))continue;let b=e.getBoundingClientRect().bottom;const clip=e.closest('.frame,.panel,.tile__media,.hero__media,.close__media');if(clip&&clip!==e)b=Math.min(b,clip.getBoundingClientRect().bottom);if(b>max){max=b;who=e.tagName.toLowerCase()+'.'+(e.className.baseVal??e.className).toString().split(' ')[0]}}
+  const folga=Math.round(r.bottom-max);out.push((s.id||s.className.split(' ')[0])+' '+(r.height/innerHeight).toFixed(2)+(folga<0?'  INVADE '+(-folga)+'px ('+who+')':'  folga '+folga))}
+ // textos por cima de textos dentro do hero
+ const t=[...document.querySelectorAll('.abertura__texto > *, .abertura__foto')].filter(e=>e.getClientRects().length).map(e=>[e.className||e.tagName,e.getBoundingClientRect()]);const choca=[];for(let i=0;i<t.length;i++)for(let j=i+1;j<t.length;j++){const a=t[i][1],b=t[j][1];const x=Math.min(a.right,b.right)-Math.max(a.left,b.left),y=Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top);if(x>2&&y>2)choca.push(t[i][0]+' x '+t[j][0]+' '+Math.round(y)+'px')}
+ return JSON.stringify({secoes:out,choca,rola_lado:document.documentElement.scrollWidth-innerWidth},null,0)})()
