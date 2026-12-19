@@ -1,0 +1,1935 @@
+/* ==========================================================================
+   CIMOL - folha de estilo da área pública
+
+   Recriada a partir do site antigo da escola (ver LEIA-ME.md).
+   Quase todas as medidas usam vw: no computador, o layout cresce junto com a
+   largura da tela. Abaixo de 900px entra a versão de celular (fim do arquivo).
+
+   Classes no padrão BEM: bloco__elemento--modificador
+
+   1. Variáveis e fontes      6. Início
+   2. Base                    7. A escola
+   3. Peças que se repetem    8. Cursos
+   4. Cabeçalho e menu        9. Notícias e janelas
+   5. Rodapé                 10. Contato
+                             11. Área do aluno
+                             12. Celular
+   ========================================================================== */
+
+
+/* 1. Variáveis e fontes
+   ========================================================================== */
+
+:root {
+  --azul: #275faf;
+  --azul-claro: #4389dd;
+  --dourado: #d8a43d;
+  --dourado-claro: #edb554;
+  --cinza: #808080;
+  --cinza-borda: #b4b5bb;
+  --texto: #333;
+
+  --fonte: "Palanquin", sans-serif;
+  --largura-conteudo: min(100% - 30px, 1140px);
+}
+
+@font-face {
+  font-family: "Palanquin";
+  src: url("../fonts/Palanquin-Regular.woff") format("woff");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Palanquin";
+  src: url("../fonts/Palanquin-Bold.woff") format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+
+
+/* 2. Base
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding-top: 60px;
+  overflow-x: hidden;
+  background: #fff;
+  color: var(--texto);
+  font-family: var(--fonte);
+  font-size: 14px;
+  line-height: 1.42857143;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a[href]:hover {
+  text-decoration: underline;
+}
+
+:focus-visible {
+  outline: 3px solid var(--dourado-claro);
+  outline-offset: 2px;
+}
+
+/* Fica fora da tela, mas é lido por leitores de tela */
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.pular-conteudo {
+  position: absolute;
+  top: -100px;
+  left: 10px;
+  z-index: 100;
+  padding: 10px 20px;
+  background: #fff;
+  color: var(--azul);
+}
+
+.pular-conteudo:focus {
+  top: 10px;
+}
+
+
+/* 3. Peças que se repetem
+   ========================================================================== */
+
+/* Título: a etiqueta colorida que fica "grudada" na borda dos blocos */
+.titulo {
+  position: absolute;
+  top: -22px;
+  z-index: 9;
+  padding: 0.4vw 5.4% 0.6vw;
+  background: var(--dourado);
+  color: #fff;
+  font-size: 1.56vw;
+  font-weight: 700;
+  line-height: 24px;
+  text-transform: uppercase;
+}
+
+.titulo--azul { background: var(--azul); }
+.titulo--azul-claro { background: var(--azul-claro); }
+
+.titulo--direita { right: 0; }
+.titulo--centro { left: 50%; transform: translateX(-50%); }
+.titulo--topo { top: 0; }
+.titulo--base { top: auto; bottom: -2.4vw; }
+
+.titulo--curto { padding-right: 3vw; padding-left: 3vw; }
+.titulo--largo { width: 25vw; padding-left: 2.5vw; }
+.titulo--medio { font-size: 2vw; line-height: 2.5vw; }
+.titulo--grande { padding-right: 6vw; padding-left: 6vw; font-size: 2.5vw; line-height: 4.2vw; }
+
+/* Faixa: as duas barras que separam as seções */
+.faixa {
+  --cor-1: var(--azul);
+  --cor-2: var(--dourado);
+
+  position: absolute;
+  right: 0;
+  bottom: -5.6vw;
+  z-index: 2;
+  width: 66vw;
+  height: 9vw;
+  background:
+    linear-gradient(var(--cor-1) 0 0) top / 100% 50% no-repeat,
+    linear-gradient(var(--cor-2) 0 0) bottom right / 77.76% 50% no-repeat;
+}
+
+.faixa--esquerda {
+  right: auto;
+  left: 0;
+  background-position: top, bottom left;
+}
+
+.faixa--fina {
+  bottom: 0;
+  width: 60vw;
+  height: 6vw;
+}
+
+.faixa--simples {
+  bottom: -2vw;
+  width: 60vw;
+  height: 4vw;
+  background: var(--dourado);
+}
+
+/* Data: o quadradinho com dia e mês das notícias */
+.data {
+  position: absolute;
+  top: 50%;
+  left: -1.7vw;
+  width: 8vw;
+  transform: translateY(-50%);
+  background: var(--dourado-claro);
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+}
+
+.data__dia {
+  display: block;
+  margin-bottom: 0.4vw;
+  font-size: 3.6vw;
+}
+
+.data__mes {
+  display: block;
+  margin-bottom: 1vw;
+  font-size: 2.3vw;
+  text-transform: uppercase;
+}
+
+/* Banner: as duas fotos se alternam só com CSS */
+.banner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: 100%;
+  height: 115vh;
+  overflow: hidden;
+}
+
+.banner__foto {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+}
+
+.banner__foto + .banner__foto {
+  animation: trocar-foto 6.6s infinite;
+}
+
+@keyframes trocar-foto {
+  0%, 45% { opacity: 0; }
+  50%, 95% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* Carrossel: mostra 3 fotos e anda uma por vez. As 3 últimas repetem as
+   primeiras, para a volta ao início não aparecer. */
+.carrossel {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 30px;
+}
+
+.carrossel__janela {
+  overflow: hidden;
+}
+
+.carrossel__trilho {
+  display: flex;
+  animation: andar 13.2s infinite;
+}
+
+.carrossel__janela:hover .carrossel__trilho,
+.carrossel__janela:focus-within .carrossel__trilho {
+  animation-play-state: paused;
+}
+
+.carrossel__item {
+  flex: 0 0 33.3333%;
+}
+
+.carrossel__foto {
+  width: 100%;
+  height: 25vw;
+  object-fit: cover;
+  object-position: left top;
+}
+
+@keyframes andar {
+  0%, 22.7% { transform: translateX(0); }
+  25%, 47.7% { transform: translateX(-33.3333%); }
+  50%, 72.7% { transform: translateX(-66.6667%); }
+  75%, 97.7% { transform: translateX(-100%); }
+  100% { transform: translateX(-133.3333%); }
+}
+
+/* Quem pede menos movimento no sistema vê tudo parado */
+@media (prefers-reduced-motion: reduce) {
+  .banner__foto + .banner__foto,
+  .carrossel__trilho {
+    animation: none;
+  }
+
+  .banner__foto + .banner__foto {
+    opacity: 0;
+  }
+
+  .carrossel__janela {
+    overflow-x: auto;
+  }
+}
+
+
+/* 4. Cabeçalho e menu
+   ========================================================================== */
+
+.cabecalho {
+  position: relative;
+  z-index: 10;
+  height: 64px;
+  background: var(--azul);
+  color: #fff;
+}
+
+.cabecalho__conteudo {
+  display: flex;
+  width: var(--largura-conteudo);
+  margin: 0 auto;
+}
+
+.cabecalho__marca {
+  display: flex;
+  width: 22%;
+}
+
+.cabecalho__marca:hover {
+  text-decoration: none;
+}
+
+.cabecalho__logo {
+  flex: none;
+  width: 80px;
+  height: 108px;
+  margin-top: -15px;
+}
+
+.cabecalho__nome {
+  flex: 1;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 60px;
+  text-align: center;
+}
+
+.menu {
+  width: 62%;
+}
+
+.menu__lista {
+  display: flex;
+}
+
+.menu__item { width: 15%; }
+.menu__item:first-child { width: 13%; }
+.menu__item:last-child { width: 17%; }
+
+.menu__link {
+  line-height: 64px;
+  white-space: nowrap;
+}
+
+/* O botão ☰ e a caixinha que abre o menu só existem no celular */
+.menu__alternar,
+.menu__botao {
+  display: none;
+}
+
+.redes__link {
+  display: block;
+  width: 60px;
+  padding: 7px 5px 5px;
+}
+
+.cabecalho .redes {
+  width: 16%;
+}
+
+.cabecalho .redes__link {
+  margin-left: calc(50% - 67.5px);
+}
+
+.redes__icone {
+  width: 50px;
+  height: 50px;
+}
+
+
+/* 5. Rodapé
+   ========================================================================== */
+
+.rodape {
+  padding: 50px 0 28.5px;
+  background: var(--cinza);
+  color: #fff;
+  font-size: 15px;
+}
+
+.rodape__conteudo {
+  display: grid;
+  grid-template-columns: 3fr 2fr 3fr 4fr;
+  width: var(--largura-conteudo);
+  margin: 0 auto;
+}
+
+/* A segunda coluna da grade fica vazia, como respiro */
+.rodape__coluna:nth-child(2) {
+  grid-column: 3;
+}
+
+.rodape__titulo {
+  margin-bottom: 25px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.rodape__texto {
+  line-height: 21px;
+  text-align: justify;
+}
+
+.rodape__link {
+  display: block;
+  width: fit-content;
+  margin-bottom: 10px;
+}
+
+.rodape__linha {
+  margin-bottom: 12px;
+  font-style: normal;
+}
+
+.rodape__creditos {
+  padding-right: 50px;
+  text-align: right;
+}
+
+
+/* 6. Início
+   ========================================================================== */
+
+.inicio {
+  position: relative;
+  min-height: 100vh;
+  margin-top: -124px;
+}
+
+.inicio__logo {
+  display: none;
+}
+
+.inicio__video {
+  top: 178px;
+  font-size: 18px;
+  line-height: 34px;
+}
+
+/* Notícias à esquerda, cursos à direita */
+.destaques {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  align-items: start;
+  margin-top: -5px;
+}
+
+.avisos {
+  position: relative;
+  display: grid;
+  gap: 3.5vw;
+  margin-top: -14vw;
+  padding: 3.5vw;
+  background: var(--azul);
+}
+
+.avisos .titulo {
+  padding-right: 15.4%;
+  padding-left: 15.4%;
+}
+
+.aviso {
+  position: relative;
+  min-height: 9vw;
+  padding: 1.2vw 2vw;
+  background: var(--azul-claro);
+  color: #fff;
+}
+
+.aviso__texto {
+  padding-left: 6vw;
+  font-size: 1.2vw;
+  line-height: 2vw;
+  text-align: justify;
+  text-align-last: center;
+}
+
+/* O link cobre o cartão inteiro */
+.aviso__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.grade-cursos {
+  position: relative;
+}
+
+.grade-cursos__lista {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.grade-cursos__item {
+  position: relative;
+  aspect-ratio: 25 / 23;
+  background: var(--dourado-claro);
+}
+
+.grade-cursos__item:nth-child(8n + 2),
+.grade-cursos__item:nth-child(8n + 4),
+.grade-cursos__item:nth-child(8n + 5),
+.grade-cursos__item:nth-child(8n + 7) {
+  background: var(--dourado);
+}
+
+.grade-cursos__link {
+  position: absolute;
+  inset: 0;
+}
+
+.grade-cursos__icone {
+  position: absolute;
+  top: 15%;
+  left: 50%;
+  height: 72.8%;
+  transform: translateX(-50%);
+}
+
+/* "Tecnicamente, sua melhor opção." */
+.slogan {
+  position: relative;
+  display: flow-root;
+  margin-bottom: 3.5vw;
+  overflow-x: clip;
+}
+
+.slogan__texto {
+  position: absolute;
+  top: 10vw;
+  left: 17vw;
+  width: 50vw;
+}
+
+.slogan__estudante {
+  position: relative;
+  width: 82vw;
+  margin-top: -13vw;
+  margin-left: 28vw;
+}
+
+.museu {
+  position: relative;
+}
+
+.museu__foto {
+  width: 103%;
+  margin-left: -3%;
+}
+
+.localizacao {
+  position: relative;
+  display: grid;
+  grid-template-columns: 30% 70%;
+  min-height: calc(80vh + 5px);
+}
+
+.localizacao__logo {
+  position: absolute;
+  top: calc(40vh + 1.2vw);
+  left: 15%;
+  height: 48vh;
+  transform: translate(-50%, -50%);
+}
+
+.localizacao__mapa {
+  grid-column: 2;
+  width: 100%;
+  height: 80vh;
+  border: 0;
+}
+
+
+/* 7. A escola
+   ========================================================================== */
+
+.historia {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 115vh;
+  padding-top: 60px;
+}
+
+.historia .banner {
+  height: 100%;
+}
+
+.historia__caixa {
+  position: relative;
+  width: 40vw;
+  background: var(--azul-claro);
+  color: #fff;
+}
+
+.historia__texto {
+  padding: 50px 30px;
+  font-size: 15px;
+  line-height: 24px;
+  text-align: justify;
+}
+
+.historia .faixa {
+  width: 45vw;
+}
+
+.premios {
+  position: relative;
+  margin-top: 2vw;
+  padding-top: 70px;
+}
+
+.premios__lista {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  width: var(--largura-conteudo);
+  margin: 0 auto;
+}
+
+.premio {
+  width: 25%;
+  padding: 0 2vw 2vw;
+  text-align: center;
+}
+
+.premio__icone {
+  width: 60%;
+  margin: 0 auto;
+  padding: 20px 30px;
+}
+
+.premio__ano {
+  margin-bottom: 10px;
+  color: var(--azul);
+  font-weight: 700;
+}
+
+.premio__titulo {
+  margin-bottom: 15px;
+  color: var(--azul);
+  font-size: 1vw;
+  font-weight: 700;
+  line-height: 1.1vw;
+}
+
+.premio__texto {
+  font-size: 15px;
+  line-height: 20px;
+}
+
+.projetos {
+  display: flex;
+  width: var(--largura-conteudo);
+  margin: 50px auto;
+}
+
+.projeto {
+  position: relative;
+  width: calc(25% - 40px);
+  margin: 0 20px 20px;
+  background: var(--azul);
+  color: #fff;
+  text-align: center;
+}
+
+.projeto .titulo {
+  position: relative;
+  top: 0;
+  width: 70%;
+  margin-top: -15px;
+  margin-bottom: 15px;
+  font-size: 14px;
+  line-height: 18px;
+}
+
+.projeto__texto {
+  padding: 0 25px 10px;
+  line-height: 18px;
+  text-align: justify;
+  text-align-last: center;
+}
+
+.projeto__local {
+  padding: 0 20px 20px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 14px;
+  text-transform: uppercase;
+}
+
+.projeto__local p + p {
+  margin-top: 14px;
+}
+
+.equipe {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 50px;
+}
+
+.professores {
+  width: 60vw;
+  padding-left: 4vw;
+}
+
+.professores__titulo {
+  margin-bottom: 30px;
+  color: var(--azul);
+  font-size: 3vw;
+  font-weight: 700;
+  line-height: 3vw;
+}
+
+.professores__lista {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+}
+
+.professores__nome {
+  width: 33.3333%;
+  margin-bottom: 3px;
+}
+
+.diretoria {
+  position: relative;
+  width: 35vw;
+  padding: 100px 50px;
+  background: var(--azul);
+  color: #fff;
+  font-size: 1.6vw;
+  text-align: right;
+}
+
+.diretoria .titulo {
+  padding-right: 6vw;
+  padding-left: 6vw;
+}
+
+.diretoria .faixa {
+  width: 40vw;
+}
+
+.diretoria__cargo {
+  margin-bottom: 20px;
+  font-size: inherit;
+  font-weight: 700;
+}
+
+.diretoria__nome {
+  margin-bottom: 20px;
+}
+
+/* Segunda versão do slogan, com a estudante à esquerda e o logo à direita */
+.opcao {
+  position: relative;
+  z-index: 9;
+  height: 41vw;
+}
+
+.opcao__estudante {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 47.25vw;
+  height: 58vw;
+  object-fit: cover;
+  object-position: top;
+}
+
+.opcao__linha {
+  position: absolute;
+  top: 9vw;
+  left: 38vw;
+  width: 36vw;
+}
+
+.opcao__linha--2 { top: 16vw; left: 43vw; width: 28vw; }
+.opcao__linha--3 { top: 23vw; left: 47vw; width: 21vw; }
+
+.opcao__logo {
+  position: absolute;
+  top: 8vw;
+  left: 79.375vw;
+  width: 16.25vw;
+}
+
+
+/* 8. Cursos
+   ========================================================================== */
+
+.cursos {
+  position: relative;
+}
+
+.cursos__titulo {
+  padding-right: 10.4%;
+  padding-left: 10.4%;
+}
+
+.cursos__lista {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding: 3vw 4vw;
+}
+
+.curso {
+  position: relative;
+  width: 20%;
+  margin-top: 100px;
+  margin-right: 1px;
+}
+
+.curso .titulo {
+  font-size: 1.2vw;
+  white-space: nowrap;
+}
+
+.curso__quadro {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  box-sizing: content-box;
+  width: calc(100% - 20px);
+  padding: 10px 0;
+  border: 10px solid var(--azul-claro);
+}
+
+.curso__logo {
+  width: 100%;
+}
+
+.curso__texto {
+  margin-top: 10px;
+  font-size: 1.1vw;
+  line-height: 1.4vw;
+  text-align: justify;
+  text-align-last: center;
+}
+
+.curso__grade {
+  float: right;
+  margin-top: 8px;
+  padding: 5px 8px;
+  background: var(--dourado);
+  color: #fff;
+  font-size: 0.8vw;
+}
+
+.duvida {
+  position: relative;
+  display: flow-root;
+  overflow-x: clip;
+}
+
+.duvida__estudante {
+  width: 67vw;
+  margin-top: -4vw;
+  margin-left: -9vw;
+}
+
+.duvida__conteudo {
+  position: absolute;
+  top: 16vw;
+  right: 0;
+  width: 58.3333%;
+}
+
+.duvida__conteudo .faixa {
+  top: 0;
+  width: 30vw;
+}
+
+.duvida__frase {
+  display: block;
+  width: 41vw;
+  margin-left: 4vw;
+  font-weight: 700;
+}
+
+.duvida__logo {
+  position: absolute;
+  top: 23%;
+  right: 15%;
+  width: 20%;
+}
+
+.duvida__texto {
+  margin-top: -2vw;
+  padding: 0 3vw;
+  font-size: 1.4vw;
+  line-height: 1.8vw;
+  text-align: center;
+}
+
+
+/* 9. Notícias e janelas
+   ========================================================================== */
+
+.noticias {
+  position: relative;
+  margin-top: 4vw;
+}
+
+.noticias > .faixa {
+  width: 45vw;
+}
+
+.noticias__lista {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  padding: 7vw 6vw 0;
+}
+
+.noticia {
+  position: relative;
+  width: 41%;
+  min-height: 9vw;
+  margin: 0 3.5vw 3.5vw;
+  background: var(--azul-claro);
+  color: #fff;
+}
+
+.noticia__foto {
+  height: 19vw;
+  overflow: hidden;
+}
+
+.noticia__foto img {
+  width: 102%;
+  min-height: 100%;
+  margin-left: -1%;
+}
+
+.noticia__conteudo {
+  position: relative;
+  padding: 1vw 1vw 1vw 6vw;
+}
+
+.noticia .data,
+.janela .data {
+  width: 6vw;
+}
+
+.noticia .data__dia,
+.janela .data__dia {
+  font-size: 2.6vw;
+}
+
+.noticia .data__mes,
+.janela .data__mes {
+  font-size: 1.3vw;
+}
+
+.noticia__titulo {
+  margin-bottom: 5px;
+  font-size: 1.6vw;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* O link cobre o cartão inteiro */
+.noticia__link::after {
+  content: "";
+  position: absolute;
+  inset: -19vw 0 0;
+}
+
+.noticia__resumo {
+  font-size: 1.1vw;
+  line-height: 1.4vw;
+  text-align: justify;
+}
+
+/* Janela: abre quando o endereço termina com o id dela (ex.: #noticia-31) */
+.janela {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgb(255 255 255 / 0.9);
+}
+
+.janela:target {
+  display: flex;
+}
+
+.janela:focus {
+  outline: 0;
+}
+
+html:has(.janela:target) {
+  overflow: hidden;
+}
+
+.janela__quadro {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 80%;
+  height: 90vh;
+}
+
+.janela__quadro--sem-foto {
+  grid-template-columns: 1fr;
+  width: 40%;
+  height: auto;
+  min-height: 50vh;
+  max-height: 90vh;
+}
+
+.janela__foto {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+}
+
+/* Avisos e documentos aparecem inteiros, sem cortar o texto */
+.janela__foto--documento {
+  background: #fff;
+  object-fit: contain;
+}
+
+.janela__conteudo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 2vw;
+  background: var(--azul-claro);
+  color: #fff;
+}
+
+.janela .data {
+  top: 25px;
+  left: -50px;
+  width: 100px;
+  transform: none;
+}
+
+.janela__titulo {
+  flex: none;
+  min-height: 100px;
+  margin-bottom: 30px;
+  padding-left: 30px;
+  font-size: 36px;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.janela__texto {
+  overflow-y: auto;
+  line-height: 20px;
+}
+
+.janela__texto p + p,
+.janela__texto ul + p,
+.janela__texto p + ul {
+  margin-top: 10px;
+}
+
+.janela__texto ul {
+  padding-left: 18px;
+  list-style: disc;
+}
+
+.janela__fechar {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 1;
+  padding: 5px;
+}
+
+.janela__fechar img {
+  width: 20px;
+  height: 20px;
+}
+
+
+/* 10. Contato
+   ========================================================================== */
+
+.contato {
+  position: relative;
+  display: flow-root;
+  min-height: 47.9vw;
+  overflow: clip;
+}
+
+.contato .faixa {
+  --cor-1: var(--azul-claro);
+  --cor-2: var(--dourado-claro);
+
+  top: 0;
+  width: 30vw;
+  height: 6vw;
+  background-size: 100% 50%, 50.2% 50%;
+}
+
+.contato__estudante {
+  position: absolute;
+  top: -10vw;
+  left: -7vw;
+  z-index: 3;
+  width: 57.9vw;
+  pointer-events: none;
+}
+
+.formulario {
+  width: 60%;
+  margin: calc(7vw + 20px) 0 3vw 30%;
+}
+
+.formulario__titulo {
+  margin-bottom: 1.5vw;
+  color: var(--azul);
+  font-size: 1.2vw;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: right;
+}
+
+.formulario__campo {
+  display: block;
+  width: 100%;
+  margin: 0 0 2vw;
+  padding: 0 1vw;
+  border: 2px solid var(--cinza-borda);
+  background: #fff;
+  color: #000;
+  font-family: inherit;
+  font-size: 1vw;
+  line-height: 3vw;
+  text-align: right;
+}
+
+.formulario__campo--mensagem {
+  margin-bottom: calc(2vw + 5px);
+  padding: 1vw;
+  line-height: 1.2vw;
+  resize: vertical;
+}
+
+.formulario__botao {
+  position: relative;
+  float: right;
+  width: 25vw;
+  margin-right: -15vw;
+  padding: 0 15vw 0 6px;
+  border: 0;
+  background: var(--azul-claro);
+  color: #fff;
+  font-family: inherit;
+  font-size: 1.6vw;
+  font-weight: 700;
+  line-height: 1.42857143;
+  cursor: pointer;
+}
+
+.formulario__botao::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -1.8vw;
+  width: 80%;
+  height: 1.8vw;
+  background: var(--dourado-claro);
+}
+
+
+/* 11. Área do aluno
+   ========================================================================== */
+
+.calendario {
+  position: relative;
+  padding-top: 3vw;
+}
+
+.calendario__titulo {
+  position: relative;
+  width: fit-content;
+  margin: 0 0 calc(10px + 1vw) auto;
+  padding: 0.5vw calc(2vw + 15px) 0.5vw 2vw;
+  background: var(--dourado-claro);
+  color: #fff;
+  font-size: 1.5vw;
+  font-weight: 700;
+  line-height: 2vw;
+  text-transform: uppercase;
+}
+
+.calendario__titulo::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -1.8vw;
+  width: 30%;
+  height: 1.8vw;
+  background: var(--azul);
+}
+
+/* A moldura de "calendário de parede" é uma imagem esticada no bloco */
+.calendario__quadro {
+  position: relative;
+  width: 80%;
+  margin: 0 auto 5vw;
+  padding: 6.5vw 5vw 2vw;
+  background: url("../img/moldura-calendario.png") 0 0 / 100% 100% no-repeat;
+}
+
+.calendario__meses {
+  position: absolute;
+  top: 1.2vw;
+  left: 15%;
+  display: flex;
+  width: 70%;
+  height: 2vw;
+}
+
+.calendario__botao {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5px;
+  color: #fff;
+  font-size: 0.8vw;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.calendario__botao:hover {
+  text-decoration: underline;
+}
+
+/* Cada mês tem uma opção escondida; a marcada mostra a tabela dela */
+.calendario__opcao {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.calendario__tabela {
+  display: none;
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 1.5vw;
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.calendario__opcao:checked + .calendario__tabela {
+  display: table;
+}
+
+.calendario__opcao:focus-visible + .calendario__tabela .calendario__nome {
+  outline: 3px solid var(--azul-claro);
+}
+
+.calendario__nome {
+  margin-bottom: calc(21px + 0.5vw);
+  font-size: 24.5px;
+  line-height: 1.1;
+}
+
+.calendario__tabela th {
+  padding: 0.5vw 0 1.5vw;
+}
+
+.calendario__tabela td {
+  height: calc(4.143vw + 2px);
+  padding: 0.5vw 0 0;
+  vertical-align: top;
+}
+
+.calendario__fora {
+  opacity: 0.3;
+}
+
+.horarios {
+  position: relative;
+  padding-bottom: 8vw;
+  overflow-x: clip;
+}
+
+.horarios__lista {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  width: 80%;
+}
+
+.horarios__item {
+  position: relative;
+  aspect-ratio: 1;
+  background: var(--dourado-claro);
+}
+
+.horarios__item:nth-child(1),
+.horarios__item:nth-child(3),
+.horarios__item:nth-child(6),
+.horarios__item:nth-child(8) {
+  background: var(--dourado);
+}
+
+/* A última opção de cada linha se estica até a foto do estudante */
+.horarios__item:nth-child(4n) {
+  grid-column: span 3;
+  aspect-ratio: 3;
+}
+
+.horarios__icone {
+  position: absolute;
+  top: 13.8%;
+  left: 50%;
+  height: 67%;
+  transform: translateX(-50%);
+}
+
+.horarios__item:nth-child(4n) .horarios__icone {
+  left: 16.6667%;
+}
+
+.horarios__estudante {
+  position: absolute;
+  top: -24vw;
+  right: -17vw;
+  z-index: 1;
+  width: 56vw;
+  transform: scaleX(-1);
+  pointer-events: none;
+}
+
+.horarios .titulo {
+  z-index: 2;
+}
+
+.galeria__todas {
+  bottom: -0.9vw;
+  padding: 0.3vw 3vw;
+  font-size: 1vw;
+}
+
+.galeria__link {
+  display: block;
+}
+
+/* Foto ampliada: usa a mesma .janela das notícias, com fundo escuro */
+.janela--foto {
+  background: rgb(0 0 0 / 0.75);
+  color: #fff;
+}
+
+.ampliada {
+  position: relative;
+  margin: 0;
+}
+
+.ampliada__foto {
+  max-width: 80vw;
+  max-height: 80vh;
+  box-shadow: 0 10px 25px rgb(0 0 0 / 0.5);
+}
+
+.ampliada__legenda {
+  padding-top: 10px;
+  text-align: center;
+}
+
+.ampliada__seta {
+  position: absolute;
+  top: 50%;
+  padding: 10px 15px;
+  transform: translateY(-50%);
+  background: var(--azul);
+  font-size: 24px;
+  line-height: 1;
+}
+
+.ampliada__seta--anterior { left: 0; }
+.ampliada__seta--proxima { right: 0; }
+
+
+/* 12. Celular
+   ========================================================================== */
+
+@media (max-width: 900px) {
+  body {
+    padding-top: 0;
+  }
+
+  .titulo {
+    width: auto;
+    padding: 20px;
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  .data { width: 80px; }
+  .data__dia { font-size: 42px; }
+  .data__mes { font-size: 20px; }
+
+  .banner {
+    position: relative;
+    height: 50vh;
+  }
+
+  .banner__foto {
+    object-position: center;
+  }
+
+  .carrossel__foto {
+    height: 25vh;
+  }
+
+  /* Menu: o cabeçalho some e fica só o botão ☰ */
+  .cabecalho {
+    height: 0;
+  }
+
+  .cabecalho__marca,
+  .cabecalho .redes {
+    display: none;
+  }
+
+  .menu__alternar {
+    position: absolute;
+    top: 3vw;
+    left: 3vw;
+    display: block;
+    width: 34px;
+    height: 40px;
+    margin: 0;
+    opacity: 0;
+  }
+
+  .menu__botao {
+    position: absolute;
+    top: 3vw;
+    left: 3vw;
+    display: block;
+    padding: 10px;
+    border-radius: 5px;
+    background: var(--azul-claro);
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .menu__alternar:focus-visible + .menu__botao {
+    outline: 3px solid var(--dourado-claro);
+  }
+
+  .menu {
+    position: fixed;
+    top: 0;
+    left: 9vw;
+    z-index: 1;
+    width: 100%;
+    padding: 0 9vw 10px 0;
+    border-radius: 5px;
+    background: var(--azul-claro);
+    visibility: hidden;
+  }
+
+  .menu__alternar:checked ~ .cabecalho__conteudo .menu {
+    visibility: visible;
+  }
+
+  .menu__lista {
+    display: block;
+  }
+
+  .menu__item:nth-child(n) {
+    width: 100%;
+    text-align: center;
+  }
+
+  .menu__link {
+    display: block;
+    padding: 15px;
+    line-height: 20px;
+  }
+
+  /* Rodapé */
+  .rodape {
+    padding-bottom: 9px;
+  }
+
+  .rodape__conteudo {
+    display: block;
+    text-align: center;
+  }
+
+  .rodape__coluna {
+    display: flow-root;
+    margin-bottom: 50px;
+  }
+
+  .rodape__coluna:first-child {
+    margin-bottom: 101px;
+  }
+
+  .rodape__link {
+    width: auto;
+  }
+
+  .rodape .redes {
+    width: 60px;
+    margin: 0 auto;
+  }
+
+  /* Início */
+  .inicio {
+    min-height: 0;
+    margin-top: 0;
+  }
+
+  .inicio__logo {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    display: block;
+    width: 35%;
+    transform: translate(-50%, -50%);
+  }
+
+  .inicio__video {
+    top: auto;
+    bottom: 60px;
+    padding: 5px 20px;
+    line-height: 34px;
+  }
+
+  .destaques {
+    display: block;
+  }
+
+  .avisos {
+    gap: 25px;
+    margin-top: 0;
+    padding: 25px;
+  }
+
+  .avisos .titulo {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .aviso {
+    padding: 20px;
+  }
+
+  .aviso__texto {
+    padding-left: 80px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .grade-cursos__lista {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .grade-cursos__item {
+    aspect-ratio: 1;
+  }
+
+  .grade-cursos__item:nth-child(n) {
+    background: var(--dourado-claro);
+  }
+
+  .grade-cursos__item:nth-child(4n + 2),
+  .grade-cursos__item:nth-child(4n + 3) {
+    background: var(--dourado);
+  }
+
+  .grade-cursos__icone {
+    top: 10%;
+    height: 80%;
+  }
+
+  .localizacao {
+    display: block;
+    min-height: 0;
+    padding-top: 85vw;
+  }
+
+  .localizacao__logo {
+    top: calc(42.5vw + 1.2vw);
+    left: 50%;
+    height: 51vw;
+  }
+
+  .localizacao__mapa {
+    height: 45vh;
+  }
+
+  /* A escola */
+  .historia {
+    display: block;
+    min-height: 0;
+    padding-top: 0;
+  }
+
+  .historia .banner {
+    height: 50vh;
+  }
+
+  .historia__caixa {
+    width: 100%;
+  }
+
+  .premio {
+    width: 80%;
+  }
+
+  .premio__icone {
+    width: 200px;
+  }
+
+  .premio__ano {
+    font-size: 24px;
+  }
+
+  .premio__titulo {
+    font-size: 14px;
+    line-height: 18px;
+  }
+
+  .projetos {
+    flex-wrap: wrap;
+  }
+
+  .projeto {
+    width: 100%;
+    margin-bottom: 50px;
+  }
+
+  .projeto .titulo {
+    width: 80%;
+    font-size: 18px;
+    line-height: 18px;
+  }
+
+  .equipe {
+    display: block;
+    margin-bottom: 0;
+  }
+
+  .professores {
+    width: 100%;
+    margin-bottom: 50px;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .professores__titulo {
+    margin-bottom: 5px;
+    padding: 20px;
+    font-size: 18px;
+    line-height: 3vw;
+  }
+
+  .professores__nome {
+    width: 100%;
+  }
+
+  .diretoria {
+    width: 100%;
+    padding: 50px 25px;
+    font-size: 20px;
+  }
+
+  .diretoria .titulo {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  /* Cursos */
+  .curso {
+    width: 100%;
+  }
+
+  .curso .titulo {
+    font-size: 18px;
+  }
+
+  .curso__texto {
+    padding: 0 20px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .curso__grade {
+    font-size: 18px;
+  }
+
+  /* Notícias */
+  .noticias {
+    margin-top: 0;
+    padding-top: 4vw;
+  }
+
+  .noticias > .titulo {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .noticias__lista {
+    padding-top: 90px;
+  }
+
+  .noticia {
+    width: 100%;
+    margin: 0 25px 25px;
+  }
+
+  .noticia__foto {
+    height: 200px;
+  }
+
+  .noticia__foto:empty {
+    display: none;
+  }
+
+  .noticia__conteudo {
+    padding: 15px 15px 15px 50px;
+  }
+
+  .noticia .data { width: 50px; }
+  .noticia .data__dia { font-size: 36px; }
+  .noticia .data__mes { font-size: 18px; }
+
+  .noticia__titulo {
+    font-size: 14px;
+  }
+
+  .noticia__resumo {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .noticia__link::after {
+    inset: -200px 0 0;
+  }
+
+  .janela__quadro {
+    grid-template-rows: auto 1fr;
+    grid-template-columns: 1fr;
+    width: 80%;
+  }
+
+  .janela__quadro--sem-foto {
+    grid-template-rows: 1fr;
+  }
+
+  .janela__foto {
+    height: 200px;
+  }
+
+  .janela__conteudo {
+    padding: 20px 15px;
+  }
+
+  .janela .data { left: 0; width: 80px; }
+  .janela .data__dia { font-size: 36px; }
+  .janela .data__mes { font-size: 18px; }
+
+  .janela__titulo {
+    min-height: 85px;
+    margin-bottom: 20px;
+    padding-left: 75px;
+    font-size: 20px;
+  }
+
+  /* Contato */
+  .contato__estudante {
+    z-index: 0;
+    width: 193vw;
+    opacity: 0.2;
+  }
+
+  .formulario {
+    position: relative;
+    z-index: 1;
+    display: flow-root;
+    width: 100%;
+    margin: calc(7vw + 20px) 0 0;
+    padding: 30px 30px calc(30px + 3vw);
+  }
+
+  .formulario__titulo {
+    font-size: 22px;
+    line-height: 30px;
+  }
+
+  .formulario__campo {
+    height: 40px;
+    padding: 0 10px;
+    background: transparent;
+    font-size: 16px;
+    line-height: 40px;
+  }
+
+  .formulario__campo--mensagem {
+    height: auto;
+    line-height: normal;
+  }
+
+  .formulario__botao {
+    width: 130px;
+    margin-right: -30px;
+    padding: 10px 15vw 10px 6px;
+    font-size: 24px;
+  }
+
+  /* Área do aluno */
+  .calendario__titulo {
+    padding: 15px;
+    font-size: 18px;
+  }
+
+  .calendario__titulo::after {
+    width: 60%;
+  }
+
+  .calendario__quadro {
+    width: 100%;
+    margin-bottom: 3vw;
+    padding: 20px 5px 30px;
+    background: none;
+  }
+
+  .calendario__mes {
+    padding: 0 10px;
+  }
+
+  .calendario__meses {
+    position: static;
+    flex-wrap: wrap;
+    width: 100%;
+    height: auto;
+    padding: 10px;
+    border-radius: 4px;
+    background: var(--dourado-claro);
+  }
+
+  .calendario__botao {
+    flex: 0 0 33.3333%;
+    padding: 10px 5px;
+    font-size: 16px;
+    line-height: 29px;
+  }
+
+  .calendario__tabela {
+    font-size: 18px;
+  }
+
+  .calendario__nome {
+    margin-bottom: 10px;
+    font-size: 21px;
+  }
+
+  .calendario__tabela th {
+    padding: 10px 0 30px;
+  }
+
+  .calendario__tabela td {
+    height: 67.7px;
+    padding-top: 10px;
+  }
+
+  .horarios {
+    padding-top: 42px;
+  }
+
+  .horarios__lista {
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+
+  .horarios__item:nth-child(n) {
+    grid-column: auto;
+    aspect-ratio: 1;
+    background: var(--dourado-claro);
+  }
+
+  .horarios__item:nth-child(4n + 2),
+  .horarios__item:nth-child(4n + 3) {
+    background: var(--dourado);
+  }
+
+  .horarios__item:nth-child(n) .horarios__icone {
+    top: 10%;
+    left: 50%;
+    height: 80%;
+  }
+
+  .horarios__estudante {
+    display: none;
+  }
+
+  .galeria__todas {
+    padding: 20px;
+    font-size: 18px;
+  }
+}

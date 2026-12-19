@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Área do Aluno | CIMOL</title>
+  <meta name="description" content="Calendário de atividades, horários das aulas e galeria de fotos do CIMOL.">
+  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+  <link rel="stylesheet" href="assets/css/publico.css">
+</head>
+<body>
+  <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="cabecalho">
+    <input class="menu__alternar" type="checkbox" id="abrir-menu" aria-label="Abrir ou fechar o menu">
+    <label class="menu__botao" for="abrir-menu" aria-hidden="true">&#9776;</label>
+
+    <div class="cabecalho__conteudo">
+      <a class="cabecalho__marca" href="index.html">
+        <img class="cabecalho__logo" src="assets/img/logo-cimol.svg" alt="">
+        <span class="cabecalho__nome">CIMOL</span>
+      </a>
+      <nav class="menu" aria-label="Menu principal">
+        <ul class="menu__lista">
+          <li class="menu__item"><a class="menu__link" href="index.html">INÍCIO</a></li>
+          <li class="menu__item"><a class="menu__link" href="a-escola.html">A ESCOLA</a></li>
+          <li class="menu__item"><a class="menu__link" href="cursos.html">CURSOS</a></li>
+          <li class="menu__item"><a class="menu__link" href="noticias.html">NOTÍCIAS</a></li>
+          <li class="menu__item"><a class="menu__link" href="contato.html">CONTATO</a></li>
+          <li class="menu__item"><a class="menu__link" href="area-do-aluno.html" aria-current="page">ÁREA DO ALUNO</a></li>
+        </ul>
+      </nav>
+      <div class="redes">
+        <a class="redes__link" href="https://www.facebook.com/CimolOficial" target="_blank" rel="noopener">
+          <img class="redes__icone" src="assets/img/icones/facebook.svg" alt="Facebook do CIMOL">
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <h1 class="so-leitor">Área do aluno</h1>
+
+    <section class="calendario">
+      <h2 class="calendario__titulo">Calendário de atividades</h2>
+      <div class="calendario__quadro">
+        <div class="calendario__meses">
+          <label class="calendario__botao" for="mes-01">Janeiro</label>
+          <label class="calendario__botao" for="mes-02">Fevereiro</label>
+          <label class="calendario__botao" for="mes-03">Março</label>
+          <label class="calendario__botao" for="mes-04">Abril</label>
+          <label class="calendario__botao" for="mes-05">Maio</label>
+          <label class="calendario__botao" for="mes-06">Junho</label>
+          <label class="calendario__botao" for="mes-07">Julho</label>
+          <label class="calendario__botao" for="mes-08">Agosto</label>
+          <label class="calendario__botao" for="mes-09">Setembro</label>
+          <label class="calendario__botao" for="mes-10">Outubro</label>
+          <label class="calendario__botao" for="mes-11">Novembro</label>
+          <label class="calendario__botao" for="mes-12">Dezembro</label>
+        </div>
+        <div class="calendario__mes">
+          <input class="calendario__opcao" type="radio" name="mes" id="mes-01" aria-label="Janeiro" checked>
+          <table class="calendario__tabela">
+            <caption class="calendario__nome">Janeiro 2027</caption>
+            <thead>
+              <tr><th scope="col">dom.</th><th scope="col">seg.</th><th scope="col">ter.</th><th scope="col">qua.</th><th scope="col">qui.</th><th scope="col">sex.</th><th scope="col">sáb.</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="calendario__fora">27</td><td class="calendario__fora">28</td><td class="calendario__fora">29</td><td class="calendario__fora">30</td><td class="calendario__fora">31</td><td>1</td><td>2</td></tr>
+              <tr><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td></tr>
+              <tr><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td></tr>
+              <tr><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td></tr>
+              <tr><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td></tr>
+              <tr><td>31</td><td class="calendario__fora">1</td><td class="calendario__fora">2</td><td class="calendario__fora">3</td><td class="calendario__fora">4</td><td class="calendario__fora">5</td><td class="calendario__fora">6</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="calendario__mes">
+          <input class="calendario__opcao" type="radio" name="mes" id="mes-02" aria-label="Fevereiro">
+          <table class="calendario__tabela">
+            <caption class="calendario__nome">Fevereiro 2027</caption>
+            <thead>
+              <tr><th scope="col">dom.</th><th scope="col">seg.</th><th scope="col">ter.</th><th scope="col">qua.</th><th scope="col">qui.</th><th scope="col">sex.</th><th scope="col">sáb.</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="calendario__fora">31</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+              <tr><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td></tr>
+              <tr><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td></tr>
+              <tr><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td><td>27</td></tr>
+              <tr><td>28</td><td class="calendario__fora">1</td><td class="calendario__fora">2</td><td class="calendario__fora">3</td><td class="calendario__fora">4</td><td class="calendario__fora">5</td><td class="calendario__fora">6</td></tr>
+              <tr><td class="calendario__fora">7</td><td class="calendario__fora">8</td><td class="calendario__fora">9</td><td class="calendario__fora">10</td><td class="calendario__fora">11</td><td class="calendario__fora">12</td><td class="calendario__fora">13</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="calendario__mes">
+          <input class="calendario__opcao" type="radio" name="mes" id="mes-03" aria-label="Março">
+          <table class="calendario__tabela">
+            <caption class="calendario__nome">Março 2027</caption>
+            <thead>
+              <tr><th scope="col">dom.</th><th scope="col">seg.</th><th scope="col">ter.</th><th scope="col">qua.</th><th scope="col">qui.</th><th scope="col">sex.</th><th scope="col">sáb.</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="calendario__fora">28</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+              <tr><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td></tr>
+              <tr><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td></tr>
+              <tr><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td><td>27</td></tr>
+              <tr><td>28</td><td>29</td><td>30</td><td>31</td><td class="calendario__fora">1</td><td class="calendario__fora">2</td><td class="calendario__fora">3</td></tr>
+              <tr><td class="calendario__fora">4</td><td class="calendario__fora">5</td><td class="calendario__fora">6</td><td class="calendario__fora">7</td><td class="calendario__fora">8</td><td class="calendario__fora">9</td><td class="calendario__fora">10</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="calendario__mes">
+          <input class="calendario__opcao" type="radio" name="mes" id="mes-04" aria-label="Abril">
+          <table class="calendario__tabela">
+            <caption class="calendario__nome">Abril 2027</caption>
+            <thead>
+              <tr><th scope="col">dom.</th><th scope="col">seg.</th><th scope="col">ter.</th><th scope="col">qua.</th><th scope="col">qui.</th><th scope="col">sex.</th><th scope="col">sáb.</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="calendario__fora">28</td><td class="calendario__fora">29</td><td class="calendario__fora">30</td><td class="calendario__fora">31</td><td>1</td><td>2</td><td>3</td></tr>
+              <tr><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr>
+              <tr><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td></tr>
+              <tr><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td></tr>
+              <tr><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td><td class="calendario__fora">1</td></tr>
+              <tr><td class="calendario__fora">2</td><td class="calendario__fora">3</td><td class="calendario__fora">4</td><td class="calendario__fora">5</td><td class="calendario__fora">6</td><td class="calendario__fora">7</td><td class="calendario__fora">8</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="calendario__mes">
+          <input class="calendario__opcao" type="radio" name="mes" id="mes-05" aria-label="Maio">
+          <table class="calendario__tabela">
+            <caption class="calendario__nome">Maio 2027</caption>
+            <thead>
+              <tr><th scope="col">dom.</th><th scope="col">seg.</th><th scope="col">ter.</th><th scope="col">qua.</th><th scope="col">qui.</th><th scope="col">sex.</th><th scope="col">sáb.</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="calendario__fora">25</td><td class="calendario__fora">26</td><td class="calendario__fora">27</td><td class="calendario__fora">28</td><td class="calendario__fora">29</td><td class="calendario__fora">30</td><td>1</td></tr>
+              <tr><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td></tr>
+              <tr><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td></tr>
+              <tr><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td></tr>
+              <tr><td>23</td><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td></tr>
+              <tr><td>30</td><td>31</td><td class="calendario__fora">1</td><td class="calendario__fora">2</td><td class="calendario__fora">3</td><td class="calendario__fora">4</td><td class="calendario__fora">5</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="calendario__mes">
+          <input class="calendario__opcao" type="radio" name="mes" id="mes-06" aria-label="Junho">
+          <table class="calendario__tabela">
+            <caption class="calendario__nome">Junho 2027</caption>
+            <thead>
+              <tr><th scope="col">dom.</th><th scope="col">seg.</th><th scope="col">ter.</th><th scope="col">qua.</th><th scope="col">qui.</th><th scope="col">sex.</th><th scope="col">sáb.</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="calendario__fora">30</td><td class="calendario__fora">31</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+              <tr><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td></tr>
+              <tr><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td></tr>
+              <tr><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td></tr>
+              <tr><td>27</td><td>28</td><td>29</td><td>30</td><td class="calendario__fora">1</td><td class="calendario__fora">2</td><td class="calendario__fora">3</td></tr>
+              <tr><td class="calendario__fora">4</td><td class="calendario__fora">5</td><td class="calendario__fora">6</td><td class="calendario__fora">7</td><td class="calendario__fora">8</td><td class="calendario__fora">9</td><td class="calendario__fora">10</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="calendario__mes">
+          <input class="calendario__opcao" type="radio" name="mes" id="mes-07" aria-label="Julho">
+          <table class="calendario__tabela">
+            <caption class="calendario__nome">Julho 2027</caption>
+            <thead>
+              <tr><th scope="col">dom.</th><th scope="col">seg.</th><th scope="col">ter.</th><th scope="col">qua.</th><th scope="col">qui.</th><th scope="col">sex.</th><th scope="col">sáb.</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="calendario__fora">27</td><td class="calendario__fora">28</td><td class="calendario__fora">29</td><td class="calendario__fora">30</td><td>1</td><td>2</td><td>3</td></tr>
+              <tr><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr>
+              <tr><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td></tr>
+              <tr><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td></tr>
+              <tr><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td><td>31</td></tr>
+              <tr><td class="calendario__fora">1</td><td class="calendario__fora">2</td><td class="calendario__fora">3</td><td class="calendario__fora">4</td><td class="calendario__fora">5</td><td class="calendario__fora">6</td><td class="calendario__fora">7</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="calendario__mes">
+          <input class="calendario__opcao" type="radio" name="mes" id="mes-08" aria-label="Agosto">
+          <table class="calendario__tabela">
+            <caption class="calendario__nome">Agosto 2027</caption>
+            <thead>
+              <tr><th scope="col">dom.</th><th scope="col">seg.</th><th scope="col">ter.</th><th scope="col">qua.</th><th scope="col">qui.</th><th scope="col">sex.</th><th scope="col">sáb.</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr>
+              <tr><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td></tr>
+              <tr><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td></tr>
+              <tr><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td></tr>
+              <tr><td>29</td><td>30</td><td>31</td><td class="calendario__fora">1</td><td class="calendario__fora">2</td><td class="calendario__fora">3</td><td class="calendario__fora">4</td></tr>
+              <tr><td class="calendario__fora">5</td><td class="calendario__fora">6</td><td class="calendario__fora">7</td><td class="calendario__fora">8</td><td class="calendario__fora">9</td><td class="calendario__fora">10</td><td class="calendario__fora">11</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="calendario__mes">
+          <input class="calendario__opcao" type="radio" name="mes" id="mes-09" aria-label="Setembro">
+          <table class="calendario__tabela">
+            <caption class="calendario__nome">Setembro 2027</caption>
+            <thead>
+              <tr><th scope="col">dom.</th><th scope="col">seg.</th><th scope="col">ter.</th><th scope="col">qua.</th><th scope="col">qui.</th><th scope="col">sex.</th><th scope="col">sáb.</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="calendario__fora">29</td><td class="calendario__fora">30</td><td class="calendario__fora">31</td><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+              <tr><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td></tr>
+              <tr><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td></tr>
+              <tr><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td></tr>
+              <tr><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td><td class="calendario__fora">1</td><td class="calendario__fora">2</td></tr>
+              <tr><td class="calendario__fora">3</td><td class="calendario__fora">4</td><td class="calendario__fora">5</td><td class="calendario__fora">6</td><td class="calendario__fora">7</td><td class="calendario__fora">8</td><td class="calendario__fora">9</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="calendario__mes">
+          <input class="calendario__opcao" type="radio" name="mes" id="mes-10" aria-label="Outubro">
+          <table class="calendario__tabela">
+            <caption class="calendario__nome">Outubro 2027</caption>
+            <thead>
+              <tr><th scope="col">dom.</th><th scope="col">seg.</th><th scope="col">ter.</th><th scope="col">qua.</th><th scope="col">qui.</th><th scope="col">sex.</th><th scope="col">sáb.</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="calendario__fora">26</td><td class="calendario__fora">27</td><td class="calendario__fora">28</td><td class="calendario__fora">29</td><td class="calendario__fora">30</td><td>1</td><td>2</td></tr>
+              <tr><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td></tr>
+              <tr><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td></tr>
+              <tr><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td></tr>
+              <tr><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td></tr>
+              <tr><td>31</td><td class="calendario__fora">1</td><td class="calendario__fora">2</td><td class="calendario__fora">3</td><td class="calendario__fora">4</td><td class="calendario__fora">5</td><td class="calendario__fora">6</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="calendario__mes">
+          <input class="calendario__opcao" type="radio" name="mes" id="mes-11" aria-label="Novembro">
+          <table class="calendario__tabela">
+            <caption class="calendario__nome">Novembro 2027</caption>
+            <thead>
+              <tr><th scope="col">dom.</th><th scope="col">seg.</th><th scope="col">ter.</th><th scope="col">qua.</th><th scope="col">qui.</th><th scope="col">sex.</th><th scope="col">sáb.</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="calendario__fora">31</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+              <tr><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td></tr>
+              <tr><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td></tr>
+              <tr><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td><td>27</td></tr>
+              <tr><td>28</td><td>29</td><td>30</td><td class="calendario__fora">1</td><td class="calendario__fora">2</td><td class="calendario__fora">3</td><td class="calendario__fora">4</td></tr>
+              <tr><td class="calendario__fora">5</td><td class="calendario__fora">6</td><td class="calendario__fora">7</td><td class="calendario__fora">8</td><td class="calendario__fora">9</td><td class="calendario__fora">10</td><td class="calendario__fora">11</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="calendario__mes">
+          <input class="calendario__opcao" type="radio" name="mes" id="mes-12" aria-label="Dezembro">
+          <table class="calendario__tabela">
+            <caption class="calendario__nome">Dezembro 2027</caption>
+            <thead>
+              <tr><th scope="col">dom.</th><th scope="col">seg.</th><th scope="col">ter.</th><th scope="col">qua.</th><th scope="col">qui.</th><th scope="col">sex.</th><th scope="col">sáb.</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="calendario__fora">28</td><td class="calendario__fora">29</td><td class="calendario__fora">30</td><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+              <tr><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td></tr>
+              <tr><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td></tr>
+              <tr><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td></tr>
+              <tr><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td><td>31</td><td class="calendario__fora">1</td></tr>
+              <tr><td class="calendario__fora">2</td><td class="calendario__fora">3</td><td class="calendario__fora">4</td><td class="calendario__fora">5</td><td class="calendario__fora">6</td><td class="calendario__fora">7</td><td class="calendario__fora">8</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="horarios">
+      <h2 class="titulo titulo--azul-claro titulo--curto">Horários</h2>
+      <!-- Cada curso vai ganhar um link para a grade de horários (RF13). -->
+      <ul class="horarios__lista">
+        <li class="horarios__item"><img class="horarios__icone" src="assets/img/icones/cursos/eletronica.png" alt="Eletrônica"></li>
+        <li class="horarios__item"><img class="horarios__icone" src="assets/img/icones/cursos/eletrotecnica.png" alt="Eletrotécnica"></li>
+        <li class="horarios__item"><img class="horarios__icone" src="assets/img/icones/cursos/moveis.png" alt="Técnico em Móveis"></li>
+        <li class="horarios__item"><img class="horarios__icone" src="assets/img/icones/cursos/mecanica.png" alt="Mecânica"></li>
+        <li class="horarios__item"><img class="horarios__icone" src="assets/img/icones/cursos/design-de-moveis.png" alt="Design de Móveis"></li>
+        <li class="horarios__item"><img class="horarios__icone" src="assets/img/icones/cursos/quimica.png" alt="Química"></li>
+        <li class="horarios__item"><img class="horarios__icone" src="assets/img/icones/cursos/informatica.png" alt="Informática"></li>
+        <li class="horarios__item"><img class="horarios__icone" src="assets/img/icones/cursos/meio-ambiente.png" alt="Meio Ambiente"></li>
+      </ul>
+      <img class="horarios__estudante" src="assets/img/pessoas/estudante-joia.webp" alt="">
+    </section>
+
+    <section class="carrossel">
+      <h2 class="titulo titulo--azul-claro titulo--largo">Galeria de fotos</h2>
+      <div class="carrossel__janela">
+        <ul class="carrossel__trilho">
+          <li class="carrossel__item"><a class="galeria__link" href="#foto-1"><img class="carrossel__foto" src="assets/img/escola/corredor.jpg" alt="Corredor da escola"></a></li>
+          <li class="carrossel__item"><a class="galeria__link" href="#foto-2"><img class="carrossel__foto" src="assets/img/escola/oficina.jpg" alt="Oficina com furadeiras de bancada"></a></li>
+          <li class="carrossel__item"><a class="galeria__link" href="#foto-3"><img class="carrossel__foto" src="assets/img/escola/sala-de-aula.jpg" alt="Sala de aula com carteiras azuis e quadro verde"></a></li>
+          <li class="carrossel__item"><a class="galeria__link" href="#foto-4"><img class="carrossel__foto" src="assets/img/escola/fachada.jpg" alt="Fachada da Escola Técnica Estadual Monteiro Lobato"></a></li>
+          <li class="carrossel__item" aria-hidden="true"><a class="galeria__link" href="#foto-1" tabindex="-1"><img class="carrossel__foto" src="assets/img/escola/corredor.jpg" alt=""></a></li>
+          <li class="carrossel__item" aria-hidden="true"><a class="galeria__link" href="#foto-2" tabindex="-1"><img class="carrossel__foto" src="assets/img/escola/oficina.jpg" alt=""></a></li>
+          <li class="carrossel__item" aria-hidden="true"><a class="galeria__link" href="#foto-3" tabindex="-1"><img class="carrossel__foto" src="assets/img/escola/sala-de-aula.jpg" alt=""></a></li>
+        </ul>
+      </div>
+      <a class="titulo titulo--azul-claro titulo--direita titulo--base galeria__todas" href="#foto-1">Ver todas as fotos</a>
+    </section>
+
+    <!-- Fotos ampliadas: abrem quando o endereço termina com o id delas. -->
+    <section class="janela janela--foto" id="foto-1" role="dialog" aria-modal="true" aria-label="Foto 1 de 4" tabindex="-1">
+      <figure class="ampliada">
+        <img class="ampliada__foto" src="assets/img/escola/corredor.jpg" alt="" loading="lazy">
+        <figcaption class="ampliada__legenda">Corredor da escola</figcaption>
+        <a class="ampliada__seta ampliada__seta--anterior" href="#foto-4" aria-label="Foto anterior">&#8249;</a>
+        <a class="ampliada__seta ampliada__seta--proxima" href="#foto-2" aria-label="Próxima foto">&#8250;</a>
+      </figure>
+      <a class="janela__fechar" href="#fechar"><img src="assets/img/icones/fechar.svg" alt="Fechar"></a>
+    </section>
+
+    <section class="janela janela--foto" id="foto-2" role="dialog" aria-modal="true" aria-label="Foto 2 de 4" tabindex="-1">
+      <figure class="ampliada">
+        <img class="ampliada__foto" src="assets/img/escola/oficina.jpg" alt="" loading="lazy">
+        <figcaption class="ampliada__legenda">Oficina com furadeiras de bancada</figcaption>
+        <a class="ampliada__seta ampliada__seta--anterior" href="#foto-1" aria-label="Foto anterior">&#8249;</a>
+        <a class="ampliada__seta ampliada__seta--proxima" href="#foto-3" aria-label="Próxima foto">&#8250;</a>
+      </figure>
+      <a class="janela__fechar" href="#fechar"><img src="assets/img/icones/fechar.svg" alt="Fechar"></a>
+    </section>
+
+    <section class="janela janela--foto" id="foto-3" role="dialog" aria-modal="true" aria-label="Foto 3 de 4" tabindex="-1">
+      <figure class="ampliada">
+        <img class="ampliada__foto" src="assets/img/escola/sala-de-aula.jpg" alt="" loading="lazy">
+        <figcaption class="ampliada__legenda">Sala de aula com carteiras azuis e quadro verde</figcaption>
+        <a class="ampliada__seta ampliada__seta--anterior" href="#foto-2" aria-label="Foto anterior">&#8249;</a>
+        <a class="ampliada__seta ampliada__seta--proxima" href="#foto-4" aria-label="Próxima foto">&#8250;</a>
+      </figure>
+      <a class="janela__fechar" href="#fechar"><img src="assets/img/icones/fechar.svg" alt="Fechar"></a>
+    </section>
+
+    <section class="janela janela--foto" id="foto-4" role="dialog" aria-modal="true" aria-label="Foto 4 de 4" tabindex="-1">
+      <figure class="ampliada">
+        <img class="ampliada__foto" src="assets/img/escola/fachada.jpg" alt="" loading="lazy">
+        <figcaption class="ampliada__legenda">Fachada da Escola Técnica Estadual Monteiro Lobato</figcaption>
+        <a class="ampliada__seta ampliada__seta--anterior" href="#foto-3" aria-label="Foto anterior">&#8249;</a>
+        <a class="ampliada__seta ampliada__seta--proxima" href="#foto-1" aria-label="Próxima foto">&#8250;</a>
+      </figure>
+      <a class="janela__fechar" href="#fechar"><img src="assets/img/icones/fechar.svg" alt="Fechar"></a>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="rodape__conteudo">
+      <div class="rodape__coluna">
+        <h2 class="rodape__titulo">CIMOL</h2>
+        <p class="rodape__texto">Com educação de qualidade, a escola dispõe de laboratórios e oficinas, onde seus estudantes usufruem de recursos tecnológicos adequados para a sua área de atuação.</p>
+      </div>
+      <nav class="rodape__coluna" aria-label="Menu do rodapé">
+        <h2 class="rodape__titulo">MENU</h2>
+        <a class="rodape__link" href="index.html">INÍCIO</a>
+        <a class="rodape__link" href="a-escola.html">A ESCOLA</a>
+        <a class="rodape__link" href="cursos.html">CURSOS</a>
+        <a class="rodape__link" href="noticias.html">NOTÍCIAS</a>
+        <a class="rodape__link" href="contato.html">CONTATO</a>
+        <a class="rodape__link" href="area-do-aluno.html">ÁREA DO ALUNO</a>
+      </nav>
+      <div class="rodape__coluna">
+        <h2 class="rodape__titulo">CONTATO</h2>
+        <p class="rodape__linha">Rua Guilherme Lahm, 1778 - Centro - Taquara - RS</p>
+        <p class="rodape__linha"><a href="mailto:cimol@cimol.g12.br">cimol@cimol.g12.br</a></p>
+        <p class="rodape__linha"><a href="tel:+555135421309">(51) 3542-1309</a></p>
+        <div class="redes">
+          <a class="redes__link" href="https://www.facebook.com/CimolOficial" target="_blank" rel="noopener">
+            <img class="redes__icone" src="assets/img/icones/facebook.svg" alt="Facebook do CIMOL">
+          </a>
+        </div>
+      </div>
+    </div>
+    <p class="rodape__creditos">Copyright ©2019 Todos os direitos reservados <a href="http://aclivepropaganda.com.br">Aclive Propaganda</a></p>
+  </footer>
+</body>
+</html>
