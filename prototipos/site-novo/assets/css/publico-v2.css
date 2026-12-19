@@ -1,0 +1,447 @@
+/* CIMOL, área pública: cores, fonte e o que é só desta página.
+   A grade, os espaços, os botões e os tamanhos de texto vêm de assets/system.css. */
+
+/* ------------------------------------------------------------ fonte */
+
+@font-face {
+  font-family: "Palanquin";
+  src: url("../fonts/palanquin-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Palanquin";
+  src: url("../fonts/palanquin-500.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Palanquin";
+  src: url("../fonts/palanquin-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+/* ------------------------------------------------------------ cores do brasão */
+
+:root {
+  --azul: #275faf;
+  --azul-noite: #12233f;
+  --dourado: #f2b73d;
+
+  --p-bg: #ffffff;
+  --p-surface: #f2f5fa;
+  --p-ink: #12233f;
+  --p-muted: #51607a;
+  --p-accent: #275faf;
+  --p-accent-ink: #ffffff;
+  --p-action: #275faf;
+  --p-action-ink: #ffffff;
+
+  --p-inv-bg: #12233f;
+  --p-inv-surface: #20304b;
+  --p-inv-ink: #ffffff;
+  --p-inv-muted: #b3bccb;
+  --p-inv-accent: #f2b73d;
+  --p-inv-accent-ink: #12233f;
+  --p-inv-action: #ffffff;
+  --p-inv-action-ink: #12233f;
+
+  --font-display: "Palanquin", system-ui, sans-serif;
+  --font-text: "Palanquin", system-ui, sans-serif;
+  --display-weight: 500;
+  --display-tracking: -0.025em;
+  --display-tracking-xl: -0.035em;
+  /* a Palanquin é larga: assim o título do topo fecha em duas linhas, do celular de 360 ao desktop */
+  --ly-scale: 0.92;
+}
+
+/* ------------------------------------------------------------ toque */
+
+a,
+button {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgb(39 95 175 / 16%);
+}
+
+/* destinos de link que não são uma tela inteira param logo abaixo do menu */
+#integrado,
+#concomitante,
+#contato {
+  scroll-margin-top: var(--padt);
+}
+
+/* ------------------------------------------------------------ menu e cabeçalhos */
+
+.nav__logo img {
+  width: auto;
+  height: 46px;
+}
+
+.nav.is-open .nav__links {
+  overscroll-behavior: contain;
+}
+
+/* título na primeira metade da grade, a linha ou o link na segunda */
+.cabeca {
+  max-width: none;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  align-items: end;
+}
+
+.cabeca > div {
+  display: grid;
+  gap: var(--s-4);
+}
+
+.cabeca__link {
+  justify-self: start;
+}
+
+/* o Bootstrap põe dt em 700 */
+.hero-facts dt {
+  font-weight: 400;
+}
+
+@media (min-width: 1024px) {
+  .hero--split .hero__text {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+  }
+
+  .hero__text > .hero-facts {
+    margin-top: auto;
+    padding-top: var(--s-5);
+  }
+}
+
+/* ------------------------------------------------------------ cursos */
+
+.cursos__fotos .frame {
+  height: 100%;
+  min-height: 0;
+}
+
+.cursos__lista {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--s-5) var(--gutter);
+  margin-top: var(--s-6);
+  padding-bottom: var(--s-1);
+}
+
+.cursos__lista strong {
+  font-size: var(--t-card);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.cursos__lista p {
+  margin-top: var(--s-1);
+  max-width: 34ch;
+}
+
+#cursos .card h3 {
+  font-weight: 500;
+}
+
+/* ------------------------------------------------------------ datas: a faixa dourada */
+
+#datas {
+  --p-accent: var(--dourado);
+  --p-accent-ink: var(--azul-noite);
+}
+
+.datas > li {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  align-items: baseline;
+  /* linhas mais juntas em tela baixa, para as seis datas caberem numa tela */
+  padding-block: clamp(var(--s-3), 10.6svh - 67px, 28px);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.datas__dia {
+  grid-column: span 3;
+  font: var(--display-weight) var(--t-h3)/1.2 var(--font-display);
+  letter-spacing: var(--display-tracking);
+  white-space: nowrap;
+}
+
+.datas__evento {
+  grid-column: 4 / span 5;
+  font-size: var(--t-card);
+  font-weight: 500;
+}
+
+.datas__detalhe {
+  grid-column: 9 / -1;
+}
+
+/* ------------------------------------------------------------ notícias */
+
+.noticia {
+  --tile-ratio: 8 / 5;
+}
+
+/* fotos de grupo: os rostos ficam no terço de cima, o recorte nunca passa por eles */
+.noticia .tile__media > img {
+  object-position: 50% 14%;
+}
+
+.noticia__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3);
+  font-size: var(--t-small);
+}
+
+.noticia h3 {
+  font: 500 var(--t-card)/1.3 var(--font-text);
+  letter-spacing: -0.01em;
+}
+
+.noticia > p {
+  text-wrap: balance;
+}
+
+/* ------------------------------------------------------------ a frase da sinaleira, grande */
+
+#invencao strong {
+  font-weight: inherit;
+}
+
+#invencao .mo-wh__text {
+  max-width: none;
+  margin-top: var(--s-6);
+  font-size: clamp(38px, 7vw, 72px);
+  line-height: 1.16;
+}
+
+/* ------------------------------------------------------------ rodapé */
+
+.footer__mark {
+  gap: var(--s-4);
+}
+
+.footer__mark img {
+  width: auto;
+  height: 64px;
+}
+
+.footer__legal {
+  padding-bottom: var(--s-1);
+}
+
+.contatos a {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--s-2);
+}
+
+.bi {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 0.18em;
+  fill: var(--accent);
+}
+
+/* ------------------------------------------------------------ tablet */
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  /* celular deitado: o conteúdo nunca fica embaixo do recorte da câmera */
+  .wrap {
+    width: min(100% - 2 * max(var(--gut), env(safe-area-inset-left), env(safe-area-inset-right)), var(--container));
+  }
+
+  #cursos .panel {
+    --p-h: 54svh;
+  }
+
+  /* uma notícia por linha: ninguém das pontas da foto fica cortado */
+  #noticias .grid {
+    row-gap: var(--s-6);
+  }
+
+  #noticias .noticia {
+    grid-column: 1 / -1;
+  }
+
+  .noticia .tile__media {
+    height: max(20svh, 26vw);
+    aspect-ratio: auto;
+  }
+
+  .cursos__fotos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .cursos__fotos > .frame {
+    grid-column: auto;
+  }
+
+  .cursos__lista {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .datas > li {
+    padding-block: clamp(var(--s-3), 10.6svh - 67px, var(--s-5));
+  }
+
+  .datas__evento {
+    grid-column: 4 / -1;
+  }
+
+  .datas__detalhe {
+    grid-column: 4 / -1;
+  }
+
+  .footer .footer__col {
+    grid-column: auto / span 4;
+  }
+}
+
+/* tablet estreito: um texto tem três linhas e o outro duas, as fotos começam juntas */
+@media (min-width: 720px) and (max-width: 799px) {
+  #cursos .card > p {
+    min-height: 3lh;
+  }
+}
+
+/* ------------------------------------------------------------ celular */
+
+@media (max-width: 639px) {
+  .nav__logo img {
+    height: 38px;
+  }
+
+  .cabeca {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cabeca__link {
+    justify-self: stretch;
+    justify-content: space-between;
+    min-height: 44px;
+  }
+
+  /* uma foto larga no lugar das três: os 8 cursos cabem na primeira tela */
+  .group > .cursos__fotos {
+    flex: none;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 144px;
+  }
+
+  .cursos__fotos > .frame {
+    grid-column: auto;
+  }
+
+  .cursos__fotos > .frame:not(:first-child) {
+    display: none;
+  }
+
+  .cursos__lista {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-4) var(--gutter);
+    margin-top: var(--s-4);
+  }
+
+  .datas > li {
+    column-gap: var(--s-5);
+    padding-block: clamp(var(--s-2), 5svh - 32px, var(--s-3));
+  }
+
+  .datas__dia {
+    grid-column: 1 / span 5;
+    grid-row: 1 / span 2;
+    font-size: var(--t-card);
+    line-height: 1.5;
+  }
+
+  .datas__evento,
+  .datas__detalhe {
+    grid-column: 6 / -1;
+  }
+
+  /* as duas notícias cabem numa tela: foto larga, textos mais juntos */
+  .cabeca--curta > p {
+    display: none;
+  }
+
+  #noticias .grid {
+    row-gap: var(--s-6);
+  }
+
+  .noticia {
+    --tile-ratio: 12 / 5;
+    gap: 10px;
+  }
+
+  #invencao .mo-wh__text {
+    line-height: 1.2;
+  }
+}
+
+/* ------------------------------------------------------------ tela baixa */
+
+/* Notebook 1366×768 com as barras do navegador, celular deitado e zoom de 200%:
+   a seção cresce com o conteúdo em vez de passar por cima da próxima. */
+@media (min-width: 1280px) and (max-height: 899px) {
+  main > .section:not(.hero),
+  footer.closing {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: calc(var(--h, 1) * 100svh);
+  }
+
+  main > .section:not(.hero) > .wrap,
+  footer.closing > .wrap {
+    flex: 1 0 auto;
+    height: auto;
+  }
+}
+
+@media (min-width: 640px) and (max-height: 700px) {
+  main > .hero {
+    height: auto;
+    min-height: 100svh;
+  }
+
+  main > .hero > .wrap {
+    height: auto;
+    min-height: calc(100svh - var(--nav) - var(--hgap) - var(--hpadb));
+  }
+
+  main > .hero > .wrap > .hero-text {
+    flex: 1 0 auto;
+    height: auto;
+  }
+
+  .hero--split .hero__media {
+    height: auto;
+    min-height: 320px;
+  }
+
+  #cursos > .wrap {
+    grid-template-rows: auto auto;
+    row-gap: var(--s-8);
+  }
+
+  .group > .cursos__fotos {
+    flex-basis: 180px;
+    min-height: 180px;
+  }
+
+  #museu .frame {
+    flex-basis: 320px;
+    min-height: 320px;
+  }
+}
