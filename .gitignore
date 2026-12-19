@@ -1,0 +1,15 @@
+# Claude Code: preferências de cada pessoa
+.claude/settings.local.json
+
+# cache e capturas da taste skill
+.taste-skill/
+
+# ambiente local
+.env
+
+# sistema operacional e editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
