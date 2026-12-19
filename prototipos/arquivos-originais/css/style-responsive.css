@@ -1,0 +1,520 @@
+@media only screen and (max-width: 900px) {
+  body {
+    overflow-x: hidden;
+  }
+
+  #top-menu {
+    display: none;
+  }
+
+  section#home {
+    margin-top: 0;
+    min-height: 50vh;
+    overflow: hidden;
+    position: relative;
+  }
+
+  section#home .logo {
+    display: block;
+    position: absolute;
+    width: 35%;
+    left: 50%;
+    top: 40%;
+    transform: translate(-50%, -50%);
+  }
+
+  #home .title {
+    margin-top: initial;
+    bottom: 60px;
+    top: initial;
+    padding: 5px 20px !important;
+  }
+
+  .menu-responsive {
+    width: 100%;
+    background-color: #4389DD;
+    display: block;
+    position: fixed;
+    z-index: 9999;
+    margin-left: -100%;
+  }
+
+  .menu-reponsive ul {
+    list-style: none;
+    position: absolute;
+  }
+
+  .menu-responsive ul li {
+    width: 100%;
+    float: none;
+    padding: 15px;
+    display: block;
+    text-decoration: none;
+    text-align: center;
+    background-color: #4389DD;
+    color: #FFF;
+    cursor: pointer;
+  }
+
+  #btn-responsive {
+    display: none;
+  }
+
+  .menu-responsive ul li:hover {
+    background-color: #4389DD;
+  }
+
+  .menu-responsive ul li a {
+    color: white;
+  }
+
+  label[for="btn-responsive"]{
+    display: block;
+    position: absolute;
+    z-index: 15;
+    margin-top: 3vw;
+    margin-left: 3vw;
+    padding: 10px;
+    border-radius: 5px;
+    font-weight: bold;
+    background-color: #4389DD;
+    color: #FFF;
+  }
+
+  label[for="btn-responsive"]:hover{
+    background-color: #4389DD;
+  }
+
+  #btn-responsive:checked ~ label[for="btn-responsive"]{
+    border-top-right-radius: 0px;
+    border-bottom-right-radius: 0px;
+  }
+
+  #btn-responsive:checked ~ .menu-responsive {
+    margin-left: 9vw;
+    border-radius: 5px;
+  }
+
+  .news,
+  .courses {
+    width: 100%;
+  }
+
+  .news {
+    margin-top: 0;
+  }
+
+  .title {
+    font-size: 4.56vw;
+  }
+
+  .news-text {
+    font-size: 16px;
+    line-height: 24px;
+    padding-left: 80px;
+  }
+
+  .news-date {
+    width: 80px;
+  }
+
+  .news-date .month {
+    font-size: 20px;
+  }
+
+  .news-date .day {
+    font-size: 42px;
+  }
+
+  .news-item {
+    padding: 20px;
+    margin: 25px;
+  }
+
+  .banner-school {
+    width: 100%;
+  }
+
+  .slich-school img {
+    height: 100%;
+    min-height: auto;
+    min-width: 100%;
+    position: absolute;
+    left: 50%;
+    transform: translate(-50%);
+  }
+
+  .courses-item {
+    width: 50%;
+    padding-bottom: 50%;
+  }
+
+  .courses-item a img {
+    height: 80%;
+    transform: translate(-50%, -50%);
+  }
+
+  .courses-item {
+    background-color: #EDB554 !important;
+  }
+
+  .courses-item:nth-child(4n + 3),
+  .courses-item:nth-child(4n + 4) {
+    background-color: #D8A43D !important;
+  }
+
+  section#maps .logo-colorful {
+    width: 100%;
+    position: relative;
+    min-height: 85vw;
+  }
+
+  section#maps .map {
+    width: 100%;
+  }
+
+  section#maps .map iframe {
+    height: 45vh;
+  }
+
+  .col-3,
+  .col-2,
+  .col-4 {
+    width: 100%;
+    margin-bottom: 50px;
+    text-align: center;
+  }
+
+  .social-network {
+    display: inline-block;
+  }
+
+  .slick-slide {
+    height: 50vh;
+  }
+
+  .title.title--page-courses {
+    font-size: 22px;
+    padding: 20px !important;
+  }
+
+  section#page-courses .item {
+    width: 100%;
+  }
+
+  section#page-courses .text {
+    font-size: 16px;
+    line-height: 24px;
+    padding: 0 20px;
+  }
+
+  section#page-courses .link {
+    font-size: 18px;
+  }
+
+  .title.title--course {
+    font-size: 18px !important;
+  }
+
+  .slick-slider {
+    margin-bottom: 0;
+  }
+
+  section#school-top {
+    min-height: auto;
+  }
+
+  .banner-school {
+    position: relative;
+  }
+
+  .title {
+    font-size: 18px !important;
+    padding: 20px !important;
+    width: auto !important;
+  }
+
+  section#school-top .school-history {
+    position: relative;
+    width: 100%;
+  }
+
+  .award {
+    width: 80%;
+  }
+
+  .award-image {
+    width: 200px;
+  }
+
+  .award-year {
+    font-size: 24px;
+  }
+
+  .award-title {
+    font-size: 14px;
+    line-height: 18px;
+  }
+
+  .projects {
+    flex-flow: row wrap;
+  }
+
+  .project {
+    width: 100%;
+    margin-bottom: 50px;
+  }
+
+  .teachers {
+    width: 100%;
+    padding: 20px;
+  }
+
+  .teachers .title {
+    width: 100% !important;
+    text-align: center;
+    margin-bottom: 5px;
+  }
+
+  .teacher {
+    text-align: center;
+    width: 100%;
+  }
+
+  .school-board {
+    width: 100%;
+    font-size: 20px;
+    padding: 50px 25px;
+  }
+
+  section#structure .slich-structure img {
+    height: 25vh;
+  }
+
+  .slich-structure .slick-slide {
+    height: 25vh;
+  }
+
+  .project .title {
+    width: 80% !important;
+  }
+
+  #page-news {
+    margin-top: 0;
+    padding-top: 4vw;
+  }
+
+  #page-news .title.title-yellow {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  #page-news .news-item {
+    width: 100%;
+    background-color: initial;
+  }
+
+  #page-news .news-image {
+    height: 200px;
+  }
+
+  #page-news .news-image img {
+    min-width: auto;
+  }
+
+  #page-news .news-content {
+    background-color: #4389DD;
+  }
+
+  .news-text-title {
+    padding: 15px 15px 15px 50px;
+  }
+
+  #page-news .news-items .news-text {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .news-title {
+    font-size: 14px;
+  }
+
+  #page-news .news-items .news-date {
+    width: 50px;
+  }
+
+  .news-items .news-date .day {
+    font-size: 36px;
+  }
+
+  .news-items .news-date .month {
+    font-size: 18px;
+  }
+
+  .form-title {
+    font-size: 22px;
+    line-height: 30px;
+  }
+
+  .form-input {
+    font-size: 16px;
+    height: 40px;
+    line-height: 40px;
+    padding: 0 10px;
+    background-color: transparent;
+  }
+
+  .form-textarea {
+    font-size: 16px;
+    line-height: initial;
+    padding: 0 10px;
+    background-color: transparent;
+  }
+
+  .form-button {
+    font-size: 24px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    padding-right: 15vw;
+    margin-right: -30px;
+    float: right;
+    width: 130px;
+  }
+
+  .contact-content .student {
+    width: 100%;
+    opacity: 0.2;
+    position: absolute;
+  }
+
+  .contact-content .form {
+    width: 100%;
+    padding: 30px;
+  }
+
+  .calendar-title {
+    font-size: 18px;
+    padding: 15px 15px;
+    margin-right: -15px;
+  }
+
+  .fc-toolbar.fc-header-toolbar {
+    margin-bottom: 0;
+  }
+
+  #page-calendar {
+    width: 100%;
+    padding: 20px 5px;
+    background: none;
+  }
+
+  .fc td, .fc th {
+    font-size: 18px;
+    overflow: hidden;
+    padding: 10px 0 !important;
+  }
+
+  #calendar .fc-center {
+    font-size: 12px;
+  }
+
+  .content-calendar {
+    padding: 0;
+  }
+
+  .fc-toolbar {
+    width: 100%;
+  }
+
+  .fc-toolbar .fc-left {
+    background-color: #edb554;
+    position: relative;
+    padding: 10px;
+    border-radius: 4px;
+    top: 0;
+  }
+
+  .fc-toolbar .fc-left .fc-button-group {
+    flex-wrap: wrap;
+    height: initial;
+  }
+
+  .fc-toolbar .fc-left .fc-button-group .fc-button {
+    font-size: 16px;
+    line-height: initial;
+    height: auto;
+    width: 33.33333%;
+    padding: 10px 5px;
+  }
+
+  .fc-toolbar.fc-header-toolbar {
+    flex-wrap: wrap;
+  }
+
+  #schedules {
+    margin-top: 0;
+  }
+
+  .fc-view-container {
+    padding: 0 10px;
+  }
+
+  .schedules-image {
+    display: none;
+  }
+
+  .courses.courses-8x {
+    width: 100%;
+  }
+
+  .courses.courses-8x .courses-item {
+    width: 50%;
+    padding-bottom: 50%;
+  }
+
+  .first-line {
+    margin-top: 42px;
+  }
+
+  .courses.courses-8x .courses-item:nth-child(5n),
+  .courses.courses-8x .courses-item:nth-child(6n) {
+    display: none;
+  }
+
+  .courses.courses-8x .courses-item {
+    background-color: #EDB554 !important;
+  }
+
+  .courses.courses-8x .courses-item:nth-child(2),
+  .courses.courses-8x .courses-item:nth-child(3) {
+    background-color: #D8A43D !important;
+  }
+
+  .news-modal-content {
+    overflow-y: auto;
+  }
+
+  .news-modal-image {
+    width: 100%;
+    height: 200px;
+  }
+
+  .news-modal-text {
+    width: 100%;
+  }
+
+  .news-modal-text .news-date {
+    left: 0;
+    width: 80px !important;
+  }
+
+  .news-modal-title {
+    padding-left: 80px;
+    min-height: 85px;
+    padding-top: 20px;
+    margin-bottom: 10px;
+  }
+}
+
+@media only screen and (max-width: 1500px) and (min-width: 901px) {
+}
