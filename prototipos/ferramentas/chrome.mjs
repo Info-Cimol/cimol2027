@@ -30,4 +30,4 @@ export const abre = async (tamanho, reduzido) => {
   return { S, roda, pronta, mede, erros: erros.get(sessionId), vai: async (tela) => { const [arquivo, busca] = tela.split('?'); await S('Page.navigate', { url: pathToFileURL(join(SITE, arquivo)).href + (busca ? `?${busca}` : '') }); await pronta(); }, fecha: () => manda('Target.disposeBrowserContext', { browserContextId }) };
 };
 export const emFila = async (lista, abas, faz) => { const fila = [...lista]; await Promise.all(Array.from({ length: abas }, async () => { while (fila.length) await faz(fila.shift()); })); };
-export const encerra = async () => { manda('Browser.close'); await pausa(400); try { rmSync(perfil, { recursive: true, force: true }); } catch { /* o Chrome ainda está soltando os arquivos */ } };
+export const encerra = async () => { const saiu = new Promise((r) => { chrome.once('exit', r); }); manda('Browser.close'); await saiu; rmSync(perfil, { recursive: true, force: true, maxRetries: 20, retryDelay: 250 }); };
