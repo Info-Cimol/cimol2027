@@ -1,0 +1,107 @@
+erDiagram
+    USERS ||--o{ ESTUDANTE_TURMAS : matricula
+    TURMAS ||--o{ ESTUDANTE_TURMAS : possui
+    CURSOS ||--o{ CURSO_DISCIPLINAS : contem
+    CURSOS ||--o{ TURMAS : oferta
+    TURMAS ||--o{ HORARIOS_AULA : possui
+    CURSO_DISCIPLINAS ||--o{ HORARIOS_AULA : leciona
+    NOTICIA_CATEGORIAS ||--o{ NOTICIAS : classifica
+    USERS o|--o{ NOTICIAS : autor
+    NOTICIAS ||--o{ NOTICIA_IMAGENS : galeria
+    USERS o|--o{ EVENTOS_CALENDARIO : cria
+    USERS o|--o{ PAGINAS_INSTITUCIONAIS : edita
+
+    USERS {
+        bigint id PK
+        varchar nome
+        varchar email UK
+        varchar matricula UK
+        enum role
+        boolean ativo
+        datetime created_at
+        datetime updated_at
+        datetime deleted_at
+    }
+    CURSOS {
+        bigint id PK
+        varchar nome
+        varchar slug UK
+        enum modalidade
+        int carga_horaria_total
+        boolean ativo
+    }
+    CURSO_DISCIPLINAS {
+        bigint id PK
+        bigint curso_id FK
+        varchar nome
+        varchar periodo_etapa
+        smallint carga_horaria
+        smallint ordem
+    }
+    TURMAS {
+        bigint id PK
+        bigint curso_id FK
+        varchar codigo UK
+        enum turno
+        year ano_letivo
+        boolean ativo
+    }
+    ESTUDANTE_TURMAS {
+        bigint id PK
+        bigint user_id FK
+        bigint turma_id FK
+        boolean ativo
+    }
+    HORARIOS_AULA {
+        bigint id PK
+        bigint turma_id FK
+        bigint disciplina_id FK
+        tinyint dia_semana
+        time hora_inicio
+        time hora_fim
+    }
+    NOTICIA_CATEGORIAS {
+        bigint id PK
+        varchar nome UK
+        varchar slug UK
+        boolean ativo
+    }
+    NOTICIAS {
+        bigint id PK
+        bigint categoria_id FK
+        bigint autor_id FK
+        varchar titulo
+        varchar slug UK
+        enum status
+        datetime publicado_em
+    }
+    NOTICIA_IMAGENS {
+        bigint id PK
+        bigint noticia_id FK
+        varchar arquivo_path
+        boolean capa
+        smallint ordem
+    }
+    EVENTOS_CALENDARIO {
+        bigint id PK
+        bigint criado_por FK
+        enum tipo
+        datetime data_inicio
+        datetime data_fim
+        enum visibilidade
+    }
+    PAGINAS_INSTITUCIONAIS {
+        bigint id PK
+        bigint updated_by FK
+        varchar slug UK
+        varchar titulo
+    }
+    CONTATOS_MENSAGENS {
+        bigint id PK
+        varchar nome
+        varchar email
+        varchar assunto
+        boolean lida
+        boolean respondida
+        datetime created_at
+    }

@@ -72,7 +72,7 @@ O projeto integra a comunicação pública da instituição com áreas restritas
 
 ## 🛠 Tecnologias Utilizadas
 
-* **Back-end:** PHP 8.1+ com Framework **CodeIgniter 4** (Arquitetura MVC)
+* **Back-end:** PHP 8.2+ com Framework **CodeIgniter 4** (Arquitetura MVC)
 * **Banco de Dados:** MySQL 8.0+ (ou MariaDB 10.6+)
 * **Front-end:** HTML5, CSS3, JavaScript (Bootstrap 5 / Tailwind CSS)
 * **Gerenciador de Dependências:** Composer
@@ -113,10 +113,28 @@ cimol-portal/
 ## 📋 Pré-requisitos
 
 Antes de iniciar, certifique-se de ter instalado em seu ambiente:
-* **PHP >= 8.1** (com extensões `intl`, `mbstring`, `mysqli`, `json`, `gd` habilitadas)
+* **PHP >= 8.2** (com extensões `curl`, `gd`, `intl`, `mbstring`, `mysqli`, `pdo_mysql` e `zip` habilitadas)
 * **Composer**
 * **MySQL >= 8.0** ou **MariaDB >= 10.6**
 * Servidor Web (**Apache** com `mod_rewrite` ativo ou **Nginx**)
+
+---
+
+## 🐳 Instalação com Docker
+
+```powershell
+Copy-Item .env.example .env
+docker compose up --build
+docker compose exec php-fpm php spark migrate
+docker compose exec php-fpm php spark db:seed InitialSetupSeeder
+```
+
+Se a porta externa `3306` estiver ocupada, use outra sem alterar a porta interna do MySQL:
+
+```powershell
+$env:MYSQL_HOST_PORT = '3307'
+docker compose up --build
+```
 
 ---
 
@@ -134,34 +152,23 @@ Antes de iniciar, certifique-se de ter instalado em seu ambiente:
    ```
 
 3. **Configure as variáveis de ambiente:**
-   Copie o arquivo de exemplo `env` para `.env`:
+   Copie o arquivo de exemplo `.env.example` para `.env`:
    ```bash
-   cp env .env
+   cp .env.example .env
    ```
-   Edite o arquivo `.env` ajustando o ambiente, a URL base e as credenciais do MySQL:
-   ```ini
-   CI_ENVIRONMENT = development
-
-   app.baseURL = 'http://localhost:8080/'
-
-   database.default.hostname = localhost
-   database.default.database = cimol_db
-   database.default.username = root
-   database.default.password = sua_senha
-   database.default.DBDriver = MySQLi
-   database.default.port = 3306
-   ```
+   Troque `SEED_DEFAULT_PASSWORD` no `.env` antes de usar os usuários de demonstração.
 
 4. **Crie o banco de dados e execute as Migrations:**
-   Crie um banco vazio chamado `cimol_db` no MySQL e execute:
+   Com o banco vazio configurado no `.env`, execute:
    ```bash
    php spark migrate
    ```
 
 5. **Popule os dados iniciais (Seeds) *(opcional)*:**
    ```bash
-   php spark db:seed InitialSeeder
+   php spark db:seed InitialSetupSeeder
    ```
+   O seeder é idempotente. Em `development` e `testing`, ele também executa os dados acadêmicos de demonstração; em `production`, o seeder acadêmico não é executado.
 
 6. **Configure permissões de escrita:**
    Garanta que o servidor web tenha permissão de escrita nas pastas `writable/` e `public/uploads/`:
