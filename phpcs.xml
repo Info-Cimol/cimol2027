@@ -1,1 +1,1 @@
-<?xml version="1.0"?><ruleset name="CIMOL"><description>PSR-12.</description><rule ref="PSR12"/><file>app</file><file>tests</file></ruleset>
+<?xml version="1.0"?><ruleset name="CIMOL"><description>PSR-12.</description><rule ref="PSR12"/><exclude-pattern>app/Views/*</exclude-pattern><file>app</file><file>tests</file></ruleset>

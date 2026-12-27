@@ -8,6 +8,7 @@ use CodeIgniter\Database\Config;
 
 class Database extends Config
 {
+    /** @var array<string, mixed> */
     public array $default = [
         'DSN' => '', 'hostname' => 'mysql', 'username' => 'cimol', 'password' => 'cimol',
         'database' => 'cimol', 'DBDriver' => 'MySQLi', 'DBPrefix' => '', 'pConnect' => false,
