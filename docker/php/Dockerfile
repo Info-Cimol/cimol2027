@@ -8,6 +8,9 @@ WORKDIR /var/www/html
 COPY composer.json ./
 RUN composer install --no-interaction --prefer-dist --no-progress
 COPY . .
+COPY docker/php/entrypoint.sh /usr/local/bin/cimol-entrypoint
+RUN chmod +x /usr/local/bin/cimol-entrypoint
 RUN mkdir -p writable/cache writable/debug writable/logs writable/session writable/uploads public/uploads \
     && chown -R www-data:www-data writable public/uploads
+ENTRYPOINT ["cimol-entrypoint"]
 CMD ["php-fpm", "-F"]

@@ -29,6 +29,8 @@ composer test
 php spark serve
 ```
 
+No Docker, o volume `vendor-data` mantém as dependências fora da montagem do código-fonte. O entrypoint instala as dependências automaticamente na primeira inicialização, evitando que o bind mount esconda o `vendor/` criado durante o build da imagem.
+
 O diretório `public/uploads/` contém somente `.gitkeep`; arquivos enviados ficam ignorados pelo Git. As pastas de `writable/` também preservam sua estrutura sem versionar artefatos de execução.
 
 O build de assets usa Bootstrap 5.3 e Bootstrap Icons. Bibliotecas específicas de calendário, galeria ou editor rico serão adicionadas somente junto dos módulos que precisarem delas.

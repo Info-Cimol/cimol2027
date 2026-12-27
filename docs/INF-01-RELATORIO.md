@@ -50,6 +50,7 @@ O Dockerfile instala PHP 8.2 com `curl`, `gd`, `intl`, `mbstring`, `mysqli`, `pd
 - `composer test` executa PHPUnit.
 - O workflow `Quality` repete instalação, build, lint, análise e testes em Pull Requests para `main` e `develop`.
 - O template de PR exige issue relacionada, comandos de validação e verificação de segredos.
+- O Compose usa um volume separado para `vendor/`; o entrypoint instala as dependências caso o volume ainda esteja vazio.
 - A proteção efetiva das branches no GitHub ainda precisa ser aplicada por um administrador do repositório; o código e o workflow já estão preparados para os checks obrigatórios.
 
 ## Como validar
@@ -74,6 +75,8 @@ docker compose exec php-fpm composer lint
 docker compose exec php-fpm composer analyse
 docker compose exec php-fpm composer test
 ```
+
+O `composer.lock` deverá ser gerado e versionado quando o Composer for executado pela primeira vez em um ambiente com acesso ao registry. O Docker consegue instalar as dependências sem ele, mas o lockfile é recomendado para garantir versões idênticas entre máquinas e CI.
 
 ## Limitação desta validação
 
