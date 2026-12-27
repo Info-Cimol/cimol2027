@@ -1,0 +1,9 @@
+parameters:
+    level: 6
+    bootstrapFiles:
+        - vendor/autoload.php
+        - vendor/codeigniter4/framework/system/Common.php
+        - phpstan-bootstrap.php
+    paths:
+        - app
+    tmpDir: writable/phpstan
