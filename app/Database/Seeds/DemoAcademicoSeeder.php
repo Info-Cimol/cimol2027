@@ -10,9 +10,23 @@ final class DemoAcademicoSeeder extends Seeder
 {
     public function run(): void
     {
-        $integradoId = $this->ensureCurso('Técnico em Informática - Integrado', 'tecnico-informatica-integrado', 'integrado');
-        $concomitanteId = $this->ensureCurso('Técnico em Eletrotécnica - Concomitante', 'tecnico-eletrotecnica-concomitante', 'concomitante');
-        $disciplinaId = $this->ensureDisciplina($integradoId, 'Fundamentos de Informática', '1º Ano', 120, 1);
+        $integradoId = $this->ensureCurso(
+            'Técnico em Informática - Integrado',
+            'tecnico-informatica-integrado',
+            'integrado',
+        );
+        $concomitanteId = $this->ensureCurso(
+            'Técnico em Eletrotécnica - Concomitante',
+            'tecnico-eletrotecnica-concomitante',
+            'concomitante',
+        );
+        $disciplinaId = $this->ensureDisciplina(
+            $integradoId,
+            'Fundamentos de Informática',
+            '1º Ano',
+            120,
+            1,
+        );
         $turmaId = $this->ensureTurma($integradoId, 'INFO-1A-DEMO', 'manha');
         $student = $this->db->table('users')->where('email', 'estudante@cimol.local')->get()->getFirstRow('array');
 
@@ -20,7 +34,15 @@ final class DemoAcademicoSeeder extends Seeder
             $this->ensureEstudanteTurma((int) $student['id'], $turmaId);
         }
 
-        $this->ensureHorario($turmaId, $disciplinaId, 'Docente de Exemplo', 1, '08:00:00', '09:40:00', 'Sala 01');
+        $this->ensureHorario(
+            $turmaId,
+            $disciplinaId,
+            'Docente de Exemplo',
+            1,
+            '08:00:00',
+            '09:40:00',
+            'Sala 01',
+        );
         $this->ensureEvento('Início das Aulas — Exemplo', 'inicio_aulas', 'publico');
         $this->ensureEvento('Conselho de Classe — Exemplo', 'conselho_classe', 'privado');
         $this->ensureDisciplina($concomitanteId, 'Instalações Elétricas', '1º Semestre', 80, 1);
@@ -47,7 +69,10 @@ final class DemoAcademicoSeeder extends Seeder
 
     private function ensureDisciplina(int $cursoId, string $nome, string $periodo, int $cargaHoraria, int $ordem): int
     {
-        $row = $this->db->table('curso_disciplinas')->where(['curso_id' => $cursoId, 'nome' => $nome])->get()->getFirstRow('array');
+        $row = $this->db->table('curso_disciplinas')
+            ->where(['curso_id' => $cursoId, 'nome' => $nome])
+            ->get()
+            ->getFirstRow('array');
 
         if ($row !== null) {
             return (int) $row['id'];
@@ -81,7 +106,9 @@ final class DemoAcademicoSeeder extends Seeder
 
     private function ensureEstudanteTurma(int $userId, int $turmaId): void
     {
-        $exists = $this->db->table('estudante_turmas')->where(['user_id' => $userId, 'turma_id' => $turmaId])->countAllResults() > 0;
+        $exists = $this->db->table('estudante_turmas')
+            ->where(['user_id' => $userId, 'turma_id' => $turmaId])
+            ->countAllResults() > 0;
 
         if (! $exists) {
             $this->db->table('estudante_turmas')->insert([
@@ -91,7 +118,15 @@ final class DemoAcademicoSeeder extends Seeder
         }
     }
 
-    private function ensureHorario(int $turmaId, int $disciplinaId, string $docente, int $dia, string $inicio, string $fim, string $sala): void
+    private function ensureHorario(
+        int $turmaId,
+        int $disciplinaId,
+        string $docente,
+        int $dia,
+        string $inicio,
+        string $fim,
+        string $sala,
+    ): void
     {
         $exists = $this->db->table('horarios_aula')->where([
             'turma_id' => $turmaId, 'disciplina_id' => $disciplinaId,

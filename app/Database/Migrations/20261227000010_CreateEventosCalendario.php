@@ -13,7 +13,17 @@ final class CreateEventosCalendario extends Migration
         $this->forge->addField([
             'id' => ['type' => 'BIGINT', 'unsigned' => true, 'auto_increment' => true],
             'titulo' => ['type' => 'VARCHAR', 'constraint' => 200],
-            'tipo' => ['type' => 'ENUM', 'constraint' => ['conselho_classe', 'interseries', 'entrega_notas', 'inicio_aulas', 'entrega_boletins', 'outro']],
+            'tipo' => [
+                'type' => 'ENUM',
+                'constraint' => [
+                    'conselho_classe',
+                    'interseries',
+                    'entrega_notas',
+                    'inicio_aulas',
+                    'entrega_boletins',
+                    'outro',
+                ],
+            ],
             'descricao' => ['type' => 'TEXT', 'null' => true],
             'data_inicio' => ['type' => 'DATETIME'],
             'data_fim' => ['type' => 'DATETIME', 'null' => true],
@@ -30,7 +40,11 @@ final class CreateEventosCalendario extends Migration
         $this->forge->addKey(['tipo', 'data_inicio'], false, false, 'idx_eventos_tipo_data');
         $this->forge->addKey('criado_por', false, false, 'idx_eventos_criador');
         $this->forge->addForeignKey('criado_por', 'users', 'id', 'SET NULL', 'CASCADE', 'fk_eventos_criadores');
-        $this->forge->createTable('eventos_calendario', true, ['ENGINE' => 'InnoDB', 'CHARSET' => 'utf8mb4', 'COLLATE' => 'utf8mb4_unicode_ci']);
+        $this->forge->createTable('eventos_calendario', true, [
+            'ENGINE' => 'InnoDB',
+            'CHARSET' => 'utf8mb4',
+            'COLLATE' => 'utf8mb4_unicode_ci',
+        ]);
     }
 
     public function down(): void
