@@ -1,5 +1,7 @@
 <?php
 
+// phpcs:disable PSR1.Files.SideEffects
+
 declare(strict_types=1);
 
 $rootPath = dirname(__DIR__) . DIRECTORY_SEPARATOR;
