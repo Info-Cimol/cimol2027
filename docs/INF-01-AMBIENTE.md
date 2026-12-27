@@ -17,6 +17,15 @@ Abra <http://localhost:8080/>. O phpMyAdmin opcional fica em <http://localhost:8
 docker compose --profile tools up
 ```
 
+Se a porta `3306` já estiver ocupada na máquina, escolha outra porta externa sem alterar a conexão interna entre os containers:
+
+```powershell
+$env:MYSQL_HOST_PORT = '3307'
+docker compose up --build
+```
+
+Nesse caso, a aplicação continua usando o host `mysql` e a porta interna `3306`.
+
 ## CLI local
 
 ```powershell

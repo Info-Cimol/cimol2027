@@ -51,6 +51,9 @@ O Dockerfile instala PHP 8.2 com `curl`, `gd`, `intl`, `mbstring`, `mysqli`, `pd
 - O workflow `Quality` repete instalação, build, lint, análise e testes em Pull Requests para `main` e `develop`.
 - O template de PR exige issue relacionada, comandos de validação e verificação de segredos.
 - O Compose usa um volume separado para `vendor/`; o entrypoint instala as dependências caso o volume ainda esteja vazio.
+- O autoload registra os namespaces `App\` e `Config\`, necessários para o CodeIgniter e para os testes.
+- O `.gitattributes` fixa LF nos arquivos PHP e shell, evitando falhas de lint e execução do entrypoint em Alpine.
+- A porta externa do MySQL pode ser alterada por `MYSQL_HOST_PORT`, mantendo a porta interna do serviço em `3306`.
 - A proteção efetiva das branches no GitHub ainda precisa ser aplicada por um administrador do repositório; o código e o workflow já estão preparados para os checks obrigatórios.
 
 ## Como validar
