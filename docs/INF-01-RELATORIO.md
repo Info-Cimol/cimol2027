@@ -54,6 +54,7 @@ O Dockerfile instala PHP 8.2 com `curl`, `gd`, `intl`, `mbstring`, `mysqli`, `pd
 - O autoload registra os namespaces `App\` e `Config\`, necessários para o CodeIgniter e para os testes.
 - O `.gitattributes` fixa LF nos arquivos PHP e shell, evitando falhas de lint e execução do entrypoint em Alpine.
 - A porta externa do MySQL pode ser alterada por `MYSQL_HOST_PORT`, mantendo a porta interna do serviço em `3306`.
+- O filtro CSRF está registrado como alias e ativo globalmente antes das requisições.
 - A proteção efetiva das branches no GitHub ainda precisa ser aplicada por um administrador do repositório; o código e o workflow já estão preparados para os checks obrigatórios.
 
 ## Como validar

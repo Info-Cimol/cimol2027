@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Config;
 
 use CodeIgniter\Config\Filters as BaseFilters;
+use CodeIgniter\Filters\CSRF;
 
 /**
  * Minimal application filter configuration for the initial project scaffold.
@@ -12,7 +13,9 @@ use CodeIgniter\Config\Filters as BaseFilters;
 class Filters extends BaseFilters
 {
     /** @var array<string, class-string|list<class-string>> */
-    public array $aliases = [];
+    public array $aliases = [
+        'csrf' => CSRF::class,
+    ];
 
     /** @var array{before: list<string>, after: list<string>} */
     public array $required = [
@@ -22,7 +25,7 @@ class Filters extends BaseFilters
 
     /** @var array{before: list<string>, after: list<string>} */
     public array $globals = [
-        'before' => [],
+        'before' => ['csrf'],
         'after' => [],
     ];
 
