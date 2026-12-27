@@ -24,8 +24,19 @@ final class CreateNoticiaImagens extends Migration
         $this->forge->addKey('id', true);
         $this->forge->addKey(['noticia_id', 'ordem'], false, false, 'idx_noticia_imagens_ordem');
         $this->forge->addKey(['noticia_id', 'capa'], false, false, 'idx_noticia_imagens_capa');
-        $this->forge->addForeignKey('noticia_id', 'noticias', 'id', 'CASCADE', 'CASCADE', 'fk_noticia_imagens_noticias');
-        $this->forge->createTable('noticia_imagens', true, ['ENGINE' => 'InnoDB', 'CHARSET' => 'utf8mb4', 'COLLATE' => 'utf8mb4_unicode_ci']);
+        $this->forge->addForeignKey(
+            'noticia_id',
+            'noticias',
+            'id',
+            'CASCADE',
+            'CASCADE',
+            'fk_noticia_imagens_noticias',
+        );
+        $this->forge->createTable('noticia_imagens', true, [
+            'ENGINE' => 'InnoDB',
+            'CHARSET' => 'utf8mb4',
+            'COLLATE' => 'utf8mb4_unicode_ci',
+        ]);
     }
 
     public function down(): void

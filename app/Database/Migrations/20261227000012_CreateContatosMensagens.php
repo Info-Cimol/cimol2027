@@ -26,7 +26,11 @@ final class CreateContatosMensagens extends Migration
         $this->forge->addKey('id', true);
         $this->forge->addKey('email', false, false, 'idx_contatos_mensagens_email');
         $this->forge->addKey(['lida', 'respondida', 'created_at'], false, false, 'idx_contatos_mensagens_status_data');
-        $this->forge->createTable('contatos_mensagens', true, ['ENGINE' => 'InnoDB', 'CHARSET' => 'utf8mb4', 'COLLATE' => 'utf8mb4_unicode_ci']);
+        $this->forge->createTable('contatos_mensagens', true, [
+            'ENGINE' => 'InnoDB',
+            'CHARSET' => 'utf8mb4',
+            'COLLATE' => 'utf8mb4_unicode_ci',
+        ]);
     }
 
     public function down(): void

@@ -27,7 +27,11 @@ final class CreateCursoDisciplinas extends Migration
         $this->forge->addKey(['curso_id', 'periodo_etapa', 'ordem'], false, false, 'idx_curso_disciplinas_grade');
         $this->forge->addUniqueKey(['curso_id', 'nome'], 'uk_curso_disciplinas_nome');
         $this->forge->addForeignKey('curso_id', 'cursos', 'id', 'CASCADE', 'CASCADE', 'fk_curso_disciplinas_cursos');
-        $this->forge->createTable('curso_disciplinas', true, ['ENGINE' => 'InnoDB', 'CHARSET' => 'utf8mb4', 'COLLATE' => 'utf8mb4_unicode_ci']);
+        $this->forge->createTable('curso_disciplinas', true, [
+            'ENGINE' => 'InnoDB',
+            'CHARSET' => 'utf8mb4',
+            'COLLATE' => 'utf8mb4_unicode_ci',
+        ]);
     }
 
     public function down(): void

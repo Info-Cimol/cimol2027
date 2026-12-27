@@ -26,7 +26,11 @@ final class CreateUsers extends Migration
         $this->forge->addUniqueKey('email', 'uk_users_email');
         $this->forge->addUniqueKey('matricula', 'uk_users_matricula');
         $this->forge->addKey(['role', 'ativo'], false, false, 'idx_users_role_ativo');
-        $this->forge->createTable('users', true, ['ENGINE' => 'InnoDB', 'CHARSET' => 'utf8mb4', 'COLLATE' => 'utf8mb4_unicode_ci']);
+        $this->forge->createTable('users', true, [
+            'ENGINE' => 'InnoDB',
+            'CHARSET' => 'utf8mb4',
+            'COLLATE' => 'utf8mb4_unicode_ci',
+        ]);
     }
 
     public function down(): void

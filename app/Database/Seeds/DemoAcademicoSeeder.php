@@ -126,7 +126,7 @@ final class DemoAcademicoSeeder extends Seeder
         string $inicio,
         string $fim,
         string $sala,
-    ): void
+    ): void {
     {
         $exists = $this->db->table('horarios_aula')->where([
             'turma_id' => $turmaId, 'disciplina_id' => $disciplinaId,

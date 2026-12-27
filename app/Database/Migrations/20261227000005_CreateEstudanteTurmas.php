@@ -25,7 +25,11 @@ final class CreateEstudanteTurmas extends Migration
         $this->forge->addKey(['turma_id', 'ativo'], false, false, 'idx_estudante_turmas_turma_ativo');
         $this->forge->addForeignKey('user_id', 'users', 'id', 'CASCADE', 'CASCADE', 'fk_estudante_turmas_users');
         $this->forge->addForeignKey('turma_id', 'turmas', 'id', 'CASCADE', 'CASCADE', 'fk_estudante_turmas_turmas');
-        $this->forge->createTable('estudante_turmas', true, ['ENGINE' => 'InnoDB', 'CHARSET' => 'utf8mb4', 'COLLATE' => 'utf8mb4_unicode_ci']);
+        $this->forge->createTable('estudante_turmas', true, [
+            'ENGINE' => 'InnoDB',
+            'CHARSET' => 'utf8mb4',
+            'COLLATE' => 'utf8mb4_unicode_ci',
+        ]);
     }
 
     public function down(): void

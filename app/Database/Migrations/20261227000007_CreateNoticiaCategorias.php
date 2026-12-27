@@ -24,7 +24,11 @@ final class CreateNoticiaCategorias extends Migration
         $this->forge->addUniqueKey('nome', 'uk_noticia_categorias_nome');
         $this->forge->addUniqueKey('slug', 'uk_noticia_categorias_slug');
         $this->forge->addKey('ativo', false, false, 'idx_noticia_categorias_ativo');
-        $this->forge->createTable('noticia_categorias', true, ['ENGINE' => 'InnoDB', 'CHARSET' => 'utf8mb4', 'COLLATE' => 'utf8mb4_unicode_ci']);
+        $this->forge->createTable('noticia_categorias', true, [
+            'ENGINE' => 'InnoDB',
+            'CHARSET' => 'utf8mb4',
+            'COLLATE' => 'utf8mb4_unicode_ci',
+        ]);
     }
 
     public function down(): void

@@ -25,7 +25,11 @@ final class CreateTurmas extends Migration
         $this->forge->addUniqueKey('codigo', 'uk_turmas_codigo');
         $this->forge->addKey(['curso_id', 'ano_letivo', 'ativo'], false, false, 'idx_turmas_curso_ano_ativo');
         $this->forge->addForeignKey('curso_id', 'cursos', 'id', 'RESTRICT', 'CASCADE', 'fk_turmas_cursos');
-        $this->forge->createTable('turmas', true, ['ENGINE' => 'InnoDB', 'CHARSET' => 'utf8mb4', 'COLLATE' => 'utf8mb4_unicode_ci']);
+        $this->forge->createTable('turmas', true, [
+            'ENGINE' => 'InnoDB',
+            'CHARSET' => 'utf8mb4',
+            'COLLATE' => 'utf8mb4_unicode_ci',
+        ]);
     }
 
     public function down(): void

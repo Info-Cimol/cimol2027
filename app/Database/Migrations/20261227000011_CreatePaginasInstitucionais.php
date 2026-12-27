@@ -24,7 +24,11 @@ final class CreatePaginasInstitucionais extends Migration
         $this->forge->addUniqueKey('slug', 'uk_paginas_institucionais_slug');
         $this->forge->addKey('updated_by', false, false, 'idx_paginas_institucionais_editor');
         $this->forge->addForeignKey('updated_by', 'users', 'id', 'SET NULL', 'CASCADE', 'fk_paginas_editores');
-        $this->forge->createTable('paginas_institucionais', true, ['ENGINE' => 'InnoDB', 'CHARSET' => 'utf8mb4', 'COLLATE' => 'utf8mb4_unicode_ci']);
+        $this->forge->createTable('paginas_institucionais', true, [
+            'ENGINE' => 'InnoDB',
+            'CHARSET' => 'utf8mb4',
+            'COLLATE' => 'utf8mb4_unicode_ci',
+        ]);
     }
 
     public function down(): void

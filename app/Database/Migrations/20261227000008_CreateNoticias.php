@@ -28,11 +28,34 @@ final class CreateNoticias extends Migration
         $this->forge->addKey('id', true);
         $this->forge->addUniqueKey('slug', 'uk_noticias_slug');
         $this->forge->addKey(['status', 'publicado_em'], false, false, 'idx_noticias_status_publicado');
-        $this->forge->addKey(['categoria_id', 'status', 'publicado_em'], false, false, 'idx_noticias_categoria_status_data');
+        $this->forge->addKey(
+            ['categoria_id', 'status', 'publicado_em'],
+            false,
+            false,
+            'idx_noticias_categoria_status_data',
+        );
         $this->forge->addKey('autor_id', false, false, 'idx_noticias_autor');
-        $this->forge->addForeignKey('categoria_id', 'noticia_categorias', 'id', 'RESTRICT', 'CASCADE', 'fk_noticias_categorias');
-        $this->forge->addForeignKey('autor_id', 'users', 'id', 'SET NULL', 'CASCADE', 'fk_noticias_autores');
-        $this->forge->createTable('noticias', true, ['ENGINE' => 'InnoDB', 'CHARSET' => 'utf8mb4', 'COLLATE' => 'utf8mb4_unicode_ci']);
+        $this->forge->addForeignKey(
+            'categoria_id',
+            'noticia_categorias',
+            'id',
+            'RESTRICT',
+            'CASCADE',
+            'fk_noticias_categorias',
+        );
+        $this->forge->addForeignKey(
+            'autor_id',
+            'users',
+            'id',
+            'SET NULL',
+            'CASCADE',
+            'fk_noticias_autores',
+        );
+        $this->forge->createTable('noticias', true, [
+            'ENGINE' => 'InnoDB',
+            'CHARSET' => 'utf8mb4',
+            'COLLATE' => 'utf8mb4_unicode_ci',
+        ]);
     }
 
     public function down(): void

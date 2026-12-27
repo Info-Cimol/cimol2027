@@ -27,8 +27,19 @@ final class CreateHorariosAula extends Migration
         $this->forge->addKey(['turma_id', 'dia_semana', 'hora_inicio'], false, false, 'idx_horarios_turma_dia_inicio');
         $this->forge->addKey('disciplina_id', false, false, 'idx_horarios_disciplina');
         $this->forge->addForeignKey('turma_id', 'turmas', 'id', 'CASCADE', 'CASCADE', 'fk_horarios_turmas');
-        $this->forge->addForeignKey('disciplina_id', 'curso_disciplinas', 'id', 'RESTRICT', 'CASCADE', 'fk_horarios_disciplinas');
-        $this->forge->createTable('horarios_aula', true, ['ENGINE' => 'InnoDB', 'CHARSET' => 'utf8mb4', 'COLLATE' => 'utf8mb4_unicode_ci']);
+        $this->forge->addForeignKey(
+            'disciplina_id',
+            'curso_disciplinas',
+            'id',
+            'RESTRICT',
+            'CASCADE',
+            'fk_horarios_disciplinas',
+        );
+        $this->forge->createTable('horarios_aula', true, [
+            'ENGINE' => 'InnoDB',
+            'CHARSET' => 'utf8mb4',
+            'COLLATE' => 'utf8mb4_unicode_ci',
+        ]);
     }
 
     public function down(): void

@@ -27,7 +27,11 @@ final class CreateCursos extends Migration
         $this->forge->addKey('id', true);
         $this->forge->addUniqueKey('slug', 'uk_cursos_slug');
         $this->forge->addKey(['modalidade', 'ativo'], false, false, 'idx_cursos_modalidade_ativo');
-        $this->forge->createTable('cursos', true, ['ENGINE' => 'InnoDB', 'CHARSET' => 'utf8mb4', 'COLLATE' => 'utf8mb4_unicode_ci']);
+        $this->forge->createTable('cursos', true, [
+            'ENGINE' => 'InnoDB',
+            'CHARSET' => 'utf8mb4',
+            'COLLATE' => 'utf8mb4_unicode_ci',
+        ]);
     }
 
     public function down(): void
