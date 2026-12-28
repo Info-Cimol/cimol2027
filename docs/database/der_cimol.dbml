@@ -1,0 +1,240 @@
+Project cimol2027 {
+  database_type: 'MySQL'
+  Note: 'Modelo físico da DB-01. IDs BIGINT UNSIGNED AUTO_INCREMENT; tabelas InnoDB; utf8mb4_unicode_ci.'
+}
+
+Table users {
+  id bigint [pk, increment, note: 'BIGINT UNSIGNED']
+  nome varchar(150) [not null]
+  email varchar(254) [not null, unique]
+  matricula varchar(30) [unique, note: 'Nulo para admin e servidor sem matrícula']
+  password_hash varchar(255) [not null]
+  role enum('admin', 'servidor', 'estudante') [not null]
+  ativo boolean [not null, default: true]
+  created_at datetime
+  updated_at datetime
+  deleted_at datetime
+
+  Indexes {
+    (email) [name: 'uk_users_email', unique]
+    (matricula) [name: 'uk_users_matricula', unique]
+    (role, ativo) [name: 'idx_users_role_ativo']
+  }
+}
+
+Table cursos {
+  id bigint [pk, increment]
+  nome varchar(150) [not null]
+  slug varchar(180) [not null, unique]
+  modalidade enum('integrado', 'concomitante') [not null]
+  descricao_curta varchar(500) [not null]
+  descricao_completa text [not null]
+  carga_horaria_total int [not null]
+  duracao_texto varchar(100) [not null]
+  ativo boolean [not null, default: true]
+  created_at datetime
+  updated_at datetime
+  deleted_at datetime
+
+  Indexes {
+    (slug) [name: 'uk_cursos_slug', unique]
+    (modalidade, ativo) [name: 'idx_cursos_modalidade_ativo']
+  }
+}
+
+Table curso_disciplinas {
+  id bigint [pk, increment]
+  curso_id bigint [not null]
+  nome varchar(150) [not null]
+  codigo varchar(30)
+  periodo_etapa varchar(50) [not null, note: 'Ex.: 1º Ano ou 2º Semestre']
+  carga_horaria smallint [not null]
+  ementa text
+  ordem smallint [not null, default: 0]
+  created_at datetime
+  updated_at datetime
+  deleted_at datetime
+
+  Indexes {
+    (curso_id, periodo_etapa, ordem) [name: 'idx_curso_disciplinas_grade']
+    (curso_id, nome) [name: 'uk_curso_disciplinas_nome', unique]
+  }
+}
+
+Table turmas {
+  id bigint [pk, increment]
+  curso_id bigint [not null]
+  codigo varchar(30) [not null, unique]
+  turno enum('manha', 'tarde', 'noite') [not null]
+  ano_letivo year [not null]
+  ativo boolean [not null, default: true]
+  created_at datetime
+  updated_at datetime
+  deleted_at datetime
+
+  Indexes {
+    (codigo) [name: 'uk_turmas_codigo', unique]
+    (curso_id, ano_letivo, ativo) [name: 'idx_turmas_curso_ano_ativo']
+  }
+}
+
+Table estudante_turmas {
+  id bigint [pk, increment]
+  user_id bigint [not null]
+  turma_id bigint [not null]
+  ativo boolean [not null, default: true]
+  created_at datetime
+  updated_at datetime
+  deleted_at datetime
+
+  Indexes {
+    (user_id, turma_id) [name: 'uk_estudante_turmas_vinculo', unique]
+    (user_id, ativo) [name: 'idx_estudante_turmas_usuario_ativo']
+    (turma_id, ativo) [name: 'idx_estudante_turmas_turma_ativo']
+  }
+}
+
+Table horarios_aula {
+  id bigint [pk, increment]
+  turma_id bigint [not null]
+  disciplina_id bigint [not null]
+  docente_nome varchar(150) [not null]
+  dia_semana tinyint [not null, note: '1 = segunda-feira; 6 = sábado']
+  hora_inicio time [not null]
+  hora_fim time [not null]
+  sala varchar(100)
+  created_at datetime
+  updated_at datetime
+  deleted_at datetime
+
+  Indexes {
+    (turma_id, dia_semana, hora_inicio) [name: 'idx_horarios_turma_dia_inicio']
+    (disciplina_id) [name: 'idx_horarios_disciplina']
+  }
+}
+
+Table noticia_categorias {
+  id bigint [pk, increment]
+  nome varchar(100) [not null, unique]
+  slug varchar(120) [not null, unique]
+  cor_badge varchar(20)
+  ativo boolean [not null, default: true]
+  created_at datetime
+  updated_at datetime
+  deleted_at datetime
+
+  Indexes {
+    (nome) [name: 'uk_noticia_categorias_nome', unique]
+    (slug) [name: 'uk_noticia_categorias_slug', unique]
+    (ativo) [name: 'idx_noticia_categorias_ativo']
+  }
+}
+
+Table noticias {
+  id bigint [pk, increment]
+  categoria_id bigint [not null]
+  autor_id bigint
+  titulo varchar(200) [not null]
+  slug varchar(220) [not null, unique]
+  resumo varchar(500) [not null]
+  conteudo longtext [not null]
+  destaque boolean [not null, default: false]
+  status enum('rascunho', 'publicado') [not null, default: 'rascunho']
+  publicado_em datetime
+  created_at datetime
+  updated_at datetime
+  deleted_at datetime
+
+  Indexes {
+    (slug) [name: 'uk_noticias_slug', unique]
+    (status, publicado_em) [name: 'idx_noticias_status_publicado']
+    (categoria_id, status, publicado_em) [name: 'idx_noticias_categoria_status_data']
+    (autor_id) [name: 'idx_noticias_autor']
+  }
+}
+
+Table noticia_imagens {
+  id bigint [pk, increment]
+  noticia_id bigint [not null]
+  arquivo_path varchar(255) [not null]
+  legenda varchar(255)
+  capa boolean [not null, default: false]
+  ordem smallint [not null, default: 0]
+  created_at datetime
+  updated_at datetime
+  deleted_at datetime
+
+  Indexes {
+    (noticia_id, ordem) [name: 'idx_noticia_imagens_ordem']
+    (noticia_id, capa) [name: 'idx_noticia_imagens_capa']
+  }
+}
+
+Table eventos_calendario {
+  id bigint [pk, increment]
+  titulo varchar(200) [not null]
+  tipo enum('conselho_classe', 'interseries', 'entrega_notas', 'inicio_aulas', 'entrega_boletins', 'outro') [not null]
+  descricao text
+  data_inicio datetime [not null]
+  data_fim datetime
+  dia_inteiro boolean [not null, default: false]
+  visibilidade enum('publico', 'privado') [not null, default: 'publico']
+  criado_por bigint
+  created_at datetime
+  updated_at datetime
+  deleted_at datetime
+
+  Indexes {
+    (data_inicio, data_fim) [name: 'idx_eventos_data_inicio_fim']
+    (visibilidade, data_inicio) [name: 'idx_eventos_visibilidade_data']
+    (tipo, data_inicio) [name: 'idx_eventos_tipo_data']
+    (criado_por) [name: 'idx_eventos_criador']
+  }
+}
+
+Table paginas_institucionais {
+  id bigint [pk, increment]
+  slug varchar(150) [not null, unique]
+  titulo varchar(200) [not null]
+  conteudo longtext [not null]
+  updated_by bigint
+  created_at datetime
+  updated_at datetime
+  deleted_at datetime
+
+  Indexes {
+    (slug) [name: 'uk_paginas_institucionais_slug', unique]
+    (updated_by) [name: 'idx_paginas_institucionais_editor']
+  }
+}
+
+Table contatos_mensagens {
+  id bigint [pk, increment]
+  nome varchar(150) [not null]
+  email varchar(254) [not null]
+  telefone varchar(30)
+  assunto varchar(150) [not null]
+  mensagem text [not null]
+  lida boolean [not null, default: false]
+  respondida boolean [not null, default: false]
+  created_at datetime
+  updated_at datetime
+  deleted_at datetime
+
+  Indexes {
+    (email) [name: 'idx_contatos_mensagens_email']
+    (lida, respondida, created_at) [name: 'idx_contatos_mensagens_status_data']
+  }
+}
+
+Ref fk_curso_disciplinas_cursos: curso_disciplinas.curso_id > cursos.id [delete: cascade, update: cascade]
+Ref fk_turmas_cursos: turmas.curso_id > cursos.id [delete: restrict, update: cascade]
+Ref fk_estudante_turmas_users: estudante_turmas.user_id > users.id [delete: cascade, update: cascade]
+Ref fk_estudante_turmas_turmas: estudante_turmas.turma_id > turmas.id [delete: cascade, update: cascade]
+Ref fk_horarios_turmas: horarios_aula.turma_id > turmas.id [delete: cascade, update: cascade]
+Ref fk_horarios_disciplinas: horarios_aula.disciplina_id > curso_disciplinas.id [delete: restrict, update: cascade]
+Ref fk_noticias_categorias: noticias.categoria_id > noticia_categorias.id [delete: restrict, update: cascade]
+Ref fk_noticias_autores: noticias.autor_id > users.id [delete: set null, update: cascade]
+Ref fk_noticia_imagens_noticias: noticia_imagens.noticia_id > noticias.id [delete: cascade, update: cascade]
+Ref fk_eventos_criadores: eventos_calendario.criado_por > users.id [delete: set null, update: cascade]
+Ref fk_paginas_editores: paginas_institucionais.updated_by > users.id [delete: set null, update: cascade]
