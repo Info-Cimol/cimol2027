@@ -1,0 +1,103 @@
+/* Só do protótipo, não vai para o CodeIgniter: o botão "Telas do protótipo", os contornos de exemplo e o modo wireframe. */
+
+/* ------------------------------------------------------------ botão "Telas do protótipo" e controles tracejados */
+
+.prototipo-abre { position: fixed; bottom: 16px; left: 16px; z-index: 1100; display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0 1rem; border: 2px solid var(--dourado); background: var(--azul-noite); color: var(--branco); font-size: var(--texto-legenda); font-weight: 600; cursor: pointer; --foco: var(--azul); }
+.prototipo-abre:hover { background: var(--azul); }
+@media (max-width: 767.98px) {
+  .prototipo-abre { width: 48px; justify-content: center; padding: 0; }
+  .prototipo-abre span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+/* espaço para o botão do protótipo não cobrir o fim do rodapé; sai junto com ele no portal */
+.prototipo-abre ~ .rodape, body:has(.prototipo-abre) .rodape { padding-bottom: 84px; }
+/* controles que só existem no protótipo: tracejado, para ninguém confundir com a tela */
+.so-prototipo { display: flex; flex-wrap: wrap; align-items: center; gap: var(--esp-2) var(--esp-4); padding: 0.8rem 1rem; border: 2px dashed var(--borda-campo); }
+.so-prototipo > p { color: var(--tinta-suave); font-size: var(--texto-legenda); }
+.so-prototipo .acoes { gap: var(--esp-2); }
+.so-prototipo + .cabeca-secao { margin-top: var(--esp-6); }
+.prototipo { width: min(960px, calc(100vw - 24px)); }
+.prototipo .janela__corpo > * + * { margin-top: var(--esp-5); }
+.prototipo__grupos { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: var(--esp-5); }
+.prototipo__grupos h3 { margin-bottom: 0.3rem; font-size: 1.3rem; }
+.prototipo__grupos ul { margin: 0; padding: 0; list-style: none; }
+.prototipo__grupos a { display: inline-flex; align-items: center; min-height: 34px; color: var(--azul); font-size: var(--texto-pequeno); line-height: 1.3; }
+.prototipo__grupos a[aria-current] { color: var(--tinta); font-weight: 600; text-decoration: none; }
+/* contorno no que é de exemplo ou de banco de imagens */
+.rascunho .so-final, :root:not(.rascunho) .so-rascunho { display: none; }
+.mostra-exemplos [data-exemplo] { outline: 3px dashed #d0336b; outline-offset: 2px; }
+.mostra-exemplos img[data-ilustrativa] { outline: 3px dashed #0b8f88; outline-offset: -3px; }
+body:has(.prototipo-abre) .rodape-curto { padding-bottom: 76px; }
+/* o botão do protótipo vai para a direita, para não cobrir o "Recolher o menu" */
+.tela-admin .prototipo-abre { right: 16px; left: auto; }
+.tela-admin .recado { bottom: 76px; }
+@media print { .prototipo-abre, .so-prototipo { display: none !important; } }
+
+/* Modo wireframe (issue 6), só do protótipo: a mesma estrutura de cada tela, sem cor, sem foto e com o texto corrido em barras.
+   Liga com ?wireframe no endereço e desliga com ?final.
+   O que sobra em cada tela é o que a issue pede para validar: ordem, hierarquia, tamanhos, campos, tabelas e estados.
+   Os !important são de propósito: esta folha passa por cima de todas as outras. */
+
+.rascunho {
+  --papel: #fff;
+  --faixa: #f3f3f3;
+  --claro-2: #dedede;
+  --traco: #979797;
+  --cheio: #4a4a4a;
+  --letra: #2b2b2b;
+  --dourado: var(--traco); /* sobra só nos marcadores das listas */
+  --hachura: repeating-linear-gradient(135deg, var(--papel) 0 5px, var(--claro-2) 5px 7px);
+  --caixa: linear-gradient(to top right, transparent calc(50% - 0.6px), var(--traco) calc(50% - 0.6px) calc(50% + 0.6px), transparent calc(50% + 0.6px)), linear-gradient(to bottom right, transparent calc(50% - 0.6px), var(--traco) calc(50% - 0.6px) calc(50% + 0.6px), transparent calc(50% + 0.6px));
+}
+
+/* ------------------------------------------------------------ 1. tira tudo */
+
+.rascunho body { background: var(--papel) !important; color: var(--letra) !important; }
+.rascunho body :where(:not(select, .marcas li, .marco ul li)),
+.rascunho body *::before,
+.rascunho body *::after { background: none !important; border-color: var(--traco) !important; box-shadow: none !important; color: inherit !important; text-shadow: none !important; }
+.rascunho :is(.atomo, .bancada)::before,
+.rascunho .bancada::after,
+.rascunho .atomo,
+.rascunho .rodape::before { display: none !important; }
+
+/* ------------------------------------------------------------ 2. fundos: faixa clara, folha e bloco cheio */
+
+.rascunho :is(.fundo-azul, .fundo-noite, .fundo-ouro, .fundo-nevoa, .capa-foto, .museu, .rodape, .portais, .vazio, .tela-admin, .lateral, .cabeca-area, .total) { background: var(--faixa) !important; }
+.rascunho :is(.topo, .barra, .janela, .janela__corpo, .janela__pe, .submenu, .menu-conta, .recado, .offcanvas, .sinaleira, .modo, .etapa, .entrada:not(select), .envio, .editor, .foto-enviada, .noticia--principal .noticia__texto, .galeria__nome, .porta__texto, .capa-foto__texto, .capa-foto__etiqueta, .foto-etiqueta figcaption, .marco, .prototipo-abre, .calendario__grade, .tela-admin .quadro, .aviso, .painel-curso__texto, .equipe__direcao li) { background: var(--papel) !important; outline: 1px solid var(--traco); outline-offset: -1px; }
+.rascunho :is(.data, .iniciais, .conta__iniciais, .calendario__cabeca, .janela__cabeca, .dia--cheio, .marco--atual, .semana__aula--tecnica, .dias__aula--tecnica, .montagem__aula--tecnica, .carga__comum, .proporcao--concomitante, .linha-do-dia__bloco--claro, .linha-do-dia__bloco--ouro, .modo__desenho span:last-child, .editor__barra, .abas__aba) { background: var(--claro-2) !important; }
+.rascunho :is(.botao--primario, .botao--destaque, .botao--noite, .botao--perigo, .filtro input:checked + span, .filtro a[aria-current], .abas__aba[aria-selected="true"], .paginas [aria-current="page"], .quadros__item input:checked + .quadros__face, .selo--integrado, .nav-restrita a[aria-current], .lateral__nav a[aria-current], .lateral__conta, .semana .aula--agora, .dias .aula--agora, .proporcao--integrado, .barras__barra, .carga__tecnica, .linha-do-dia__bloco--azul, .modo__desenho span:first-child) { background: var(--cheio) !important; color: var(--papel) !important; }
+
+.rascunho .legenda li::before, .rascunho .carga__chave--comum::before { background: var(--claro-2) !important; }
+.rascunho .legenda .legenda__agora::before, .rascunho .carga__chave:not(.carga__chave--comum)::before { background: var(--cheio) !important; }
+.rascunho .legenda .legenda__comum::before { background: var(--papel) !important; outline: 1px solid var(--traco); outline-offset: -1px; }
+
+/* o que é privado fica hachurado e com cadeado: a diferença não depende de cor */
+.rascunho :is(.selo--privado, .data--privada, .dia--privado, .ficha--privada, .escolha__item--privado:has(input:checked), .proporcao--rascunho, .semana__livre) { background: var(--hachura) !important; }
+
+/* ------------------------------------------------------------ 3. fotos e mapa: caixa com X */
+
+.rascunho :is(img, .mapa__quadro) { background: var(--caixa) var(--faixa) !important; outline: 1px solid var(--traco); outline-offset: -1px; object-position: -9999px 0 !important; }
+.rascunho .mapa__quadro > * { visibility: hidden; }
+
+/* ------------------------------------------------------------ 4. texto corrido: barras do tamanho das linhas */
+
+.rascunho :is(p:not([class]), p.destaque, p.apoio, p.mensagem__trecho):not(:has(.selo, .botao), :is(.aviso, .vazio, .campo, .sinaleira, .total, .janela, .recado, .so-prototipo, .rodape, .rodape-curto) *) { color: transparent !important; text-decoration: line-through 0.6em #d2d2d2; }
+
+/* ------------------------------------------------------------ 5. contornos */
+
+.rascunho :is(.selo, .ficha, .quadros__face, .cartaz, .compara__lado, .aviso, .dia, .semana__aula, .dias__aula, .montagem__aula, .atalhos a, .sinaleira__visor, .sinaleira__luzes, .sinaleira__luz, .escolha__item) { outline: 1px solid var(--traco); outline-offset: -1px; }
+.rascunho .selo { color: var(--letra); }
+.rascunho .nav-principal [aria-current] { text-decoration: underline; text-underline-offset: 0.3em; }
+.rascunho .botao--fantasma { border-color: transparent !important; }
+.rascunho .escolha__item:has(input:checked) { outline-width: 3px; outline-color: var(--cheio); }
+.rascunho .campo--erro .entrada { outline: 3px solid var(--letra); }
+.rascunho ::placeholder { color: var(--traco) !important; }
+.rascunho input { accent-color: var(--cheio); }
+.rascunho .chave input::before { background: var(--traco) !important; }
+.rascunho .chave input:checked::before { background: var(--cheio) !important; }
+.rascunho dialog::backdrop { background: rgb(0 0 0 / 0.4) !important; }
+
+/* sinaleira: a luz acesa é o círculo cheio */
+.rascunho .seg { fill: var(--claro-2) !important; filter: none !important; }
+.rascunho .seg--aceso { fill: var(--cheio) !important; }
+.rascunho :is([data-estado="verde"] [data-luz="verde"], [data-estado="amarelo"] [data-luz="amarelo"], [data-estado="vermelho"] [data-luz="vermelho"]) { background: var(--cheio) !important; }

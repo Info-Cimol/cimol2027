@@ -1,0 +1,66 @@
+/* Gerado por prototipos/fonte/telas/design-system.mjs: os estados do CSS de verdade, com classe no lugar da pseudoclasse. Só o guia de estilo usa. */
+.est-foco {
+  outline: 3px solid var(--foco, var(--azul));
+  outline-offset: 3px;
+}
+.link.est-mouse { color: var(--azul-escuro); text-decoration-color: var(--dourado); }
+.pular.est-foco { top: 12px; }
+.botao.est-mouse { box-shadow: inset 0 -5px 0 rgb(14 27 51 / 0.3); }
+.botao.est-apertado { box-shadow: none; transform: translateY(2px); }
+.botao--primario.est-mouse { background: var(--azul-escuro); color: var(--branco); }
+.botao--destaque.est-mouse { background: var(--dourado-claro); color: var(--azul-noite); }
+.botao--noite.est-mouse { background: var(--azul-noite-claro); color: var(--branco); box-shadow: inset 0 -5px 0 var(--azul); }
+.botao--secundario.est-mouse { background: color-mix(in srgb, currentColor 12%, transparent); box-shadow: none; }
+.botao--fantasma.est-mouse { background: color-mix(in srgb, currentColor 10%, transparent); box-shadow: none; }
+.botao--perigo.est-mouse { background: var(--erro-texto); color: var(--branco); }
+.entrada.est-mouse { border-color: var(--azul); }
+.entrada.est-foco { border-color: var(--azul); outline: 3px solid var(--azul); outline-offset: 2px; }
+.marcar input.est-mouse:not(:disabled) { box-shadow: 0 0 0 5px var(--info-fundo); }
+.chave input.est-mouse:not(:disabled) { border-color: var(--azul); }
+.chave input.est-mouse:not(:disabled, :checked)::before { background: var(--azul); }
+.escolha__item.est-mouse { border-color: var(--azul); }
+.escolha__item:has(input.est-foco) { outline: 3px solid var(--azul); outline-offset: 3px; }
+.envio.est-mouse { border-color: var(--azul); background: var(--info-fundo); }
+.envio:has(input.est-foco) { outline: 3px solid var(--azul); outline-offset: 3px; }
+.filtro input.est-mouse + span, .filtro a.est-mouse { background: color-mix(in srgb, currentColor 10%, transparent); }
+.filtro input.est-foco + span { outline: 3px solid var(--foco, var(--azul)); outline-offset: 3px; }
+.abas__aba.est-mouse { background: var(--nevoa-escura); }
+.migalhas a.est-mouse { text-decoration-color: currentColor; }
+.paginas :is(button, a).est-mouse:not(:disabled) { border-color: var(--azul); }
+.tabela tbody tr.est-mouse { background: var(--nevoa); }
+.portais a.est-mouse { color: var(--dourado); }
+.portais .portais__entrar.est-mouse { background: var(--dourado); color: var(--azul-noite); }
+.nav-principal__item.est-mouse > a span { background-size: 100% 4px; }
+.submenu a.est-mouse { background: var(--azul); }
+.submenu--cursos .submenu__quadros a.est-foco { background: var(--azul); color: var(--branco); }
+.submenu--cursos .submenu__quadros a.est-mouse { background: var(--azul); color: var(--branco); }
+.menu-celular.est-foco, .lateral.est-foco { outline: 0; }
+.rodape__colunas a.est-mouse { text-decoration: underline; text-decoration-color: var(--dourado); text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+.arquivo.est-mouse { background: var(--nevoa); box-shadow: inset 6px 0 0 var(--dourado); }
+.enviada.est-foco { outline: 0; }
+.dia--cheio.est-mouse { background: var(--dourado-claro); }
+.dia--privado.est-mouse { background: var(--privado-trama), var(--privado); color: var(--branco); }
+.evento.est-mouse .evento__abre { background-size: 100% 3px; }
+@media (min-width: 992px) {
+.ficha.est-mouse { box-shadow: inset 0 -4px 0 rgb(255 255 255 / 0.45); }
+}
+.noticia.est-mouse .noticia__titulo a { background-size: 100% 4px; }
+.noticia.est-mouse .noticia__foto img { scale: 1.04; }
+.noticia:has(a.est-foco) { outline: 3px solid var(--azul); outline-offset: 5px; }
+.noticia:has(a.est-foco) a { outline: 0; }
+.cartaz__modos .selo.est-mouse { box-shadow: inset 0 -5px 0 rgb(14 27 51 / 0.4); }
+.cartaz.est-mouse .cartaz__pessoa img { scale: 1.06; }
+.cartaz.est-mouse .cartaz__texto::before { height: 20px; }
+.galeria a.est-mouse img { scale: 1.05; }
+.galeria a.est-foco { outline-offset: -5px; outline-color: var(--dourado); }
+.galeria a.est-mouse .galeria__nome { background: var(--dourado); color: var(--azul-noite); }
+.nav-restrita a.est-mouse { background: rgb(255 255 255 / 0.1); }
+.menu-conta a.est-mouse { background: var(--azul); }
+.topo--restrito + main.est-foco, .miolo.est-foco { outline: 0; }
+.lateral__nav a.est-mouse { background: var(--azul); }
+.lateral__nav a.est-foco, .lateral__recolhe.est-foco { outline-offset: -4px; }
+.lateral__nav a[aria-current].est-foco { outline-color: var(--azul); }
+.lateral__recolhe.est-mouse { background: var(--azul); color: var(--branco); }
+.tabela__link.est-mouse { color: var(--azul); text-decoration-color: currentColor; }
+.botao--excluir.est-mouse { background: var(--erro-fundo); color: var(--erro-texto); }
+.foto-enviada__capa:has(input.est-foco) { outline: 3px solid var(--azul); outline-offset: 2px; }

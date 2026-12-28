@@ -1,0 +1,36 @@
+/* Bootstrap 5.3 fica numa camada por baixo: tudo o que o sistema da página definir vence, e o
+   Bootstrap continua disponível (grade, tabelas, formulários, modais, utilitários) já com as
+   cores e a fonte do CIMOL para as próximas telas. */
+
+@import url("../vendor/bootstrap/bootstrap.min.css") layer(bootstrap);
+
+@layer bootstrap {
+  :root,
+  [data-bs-theme="light"] {
+    --bs-primary: #1e4fa8;
+    --bs-primary-rgb: 30, 79, 168;
+    --bs-warning: #f5b82e;
+    --bs-warning-rgb: 245, 184, 46;
+    --bs-dark: #0e1b33;
+    --bs-dark-rgb: 14, 27, 51;
+    --bs-body-color: #0e1b33;
+    --bs-body-color-rgb: 14, 27, 51;
+    --bs-link-color: #1e4fa8;
+    --bs-link-color-rgb: 30, 79, 168;
+    --bs-link-hover-color: #173f88;
+    --bs-link-hover-color-rgb: 23, 63, 136;
+    --bs-body-font-family: "Palanquin", system-ui, sans-serif;
+    --bs-border-radius: 0;
+    --bs-border-radius-sm: 0;
+    --bs-border-radius-lg: 0;
+  }
+
+  .btn-primary {
+    --bs-btn-bg: #1e4fa8;
+    --bs-btn-border-color: #1e4fa8;
+    --bs-btn-hover-bg: #173f88;
+    --bs-btn-hover-border-color: #173f88;
+    --bs-btn-active-bg: #173f88;
+    --bs-btn-active-border-color: #173f88;
+  }
+}

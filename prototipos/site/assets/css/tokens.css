@@ -1,0 +1,133 @@
+/* CIMOL: tokens do design system (issue 7).
+   Tudo que é cor, letra, espaço ou medida sai daqui. A tabela com os usos e os contrastes está em
+   docs/design/DESIGN_TOKENS.md, gerada a partir deste arquivo. */
+
+/* ------------------------------------------------------------ fontes */
+
+@font-face { font-family: "Barlow Condensed"; src: url("../fonts/barlow-condensed-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url("../fonts/barlow-condensed-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Palanquin"; src: url("../fonts/palanquin-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Palanquin"; src: url("../fonts/palanquin-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Palanquin"; src: url("../fonts/palanquin-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Palanquin"; src: url("../fonts/palanquin-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+  /* ---------------------------------------------------------- marca */
+  --azul: #1e4fa8;
+  --azul-escuro: #173f88;
+  --azul-noite: #0e1b33;
+  --azul-noite-claro: #1a2b4d;
+  --azul-traco: #4a78cd;
+  --dourado: #f5b82e;
+  --dourado-claro: #ffcb52;
+  --dourado-escuro: #eaa81d;
+
+  /* ---------------------------------------------------------- neutras */
+  --branco: #ffffff;
+  --nevoa: #e9eef6;
+  --nevoa-escura: #d3dceb;
+  --borda-campo: #76839b;
+  --tinta: #0e1b33;
+  --tinta-suave: #4a5872;
+  --claro: #dfe8f8;
+  --claro-suave: #c9d3e5;
+  --linha: rgb(14 27 51 / 0.16);
+  --linha-clara: rgb(255 255 255 / 0.22);
+
+  /* ---------------------------------------------------------- semânticas: cheia, texto e fundo */
+  --sucesso: #1a7544;
+  --sucesso-texto: #135a34;
+  --sucesso-fundo: #dff2e6;
+  --alerta: #c98a00;
+  --alerta-texto: #704600;
+  --alerta-fundo: #fdefcb;
+  --erro: #b3261e;
+  --erro-texto: #96201a;
+  --erro-fundo: #fce6e3;
+  --info: #1e4fa8;
+  --info-texto: #173f88;
+  --info-fundo: #dfe8f8;
+
+  /* luzes da sinaleira, sempre sobre azul-noite e sempre com texto ao lado */
+  --luz-verde: #35e08a;
+  --luz-amarela: #ffc531;
+  --luz-vermelha: #ff5a4d;
+  --luz-apagada: #2b3a57;
+  --visor: #050b18;
+  --visor-apagado: #17233f;
+
+  /* ---------------------------------------------------------- modalidade e visibilidade */
+  --integrado: var(--azul);
+  --integrado-texto: var(--branco);
+  --concomitante: var(--dourado);
+  --concomitante-texto: var(--azul-noite);
+  --publico: var(--branco);
+  --publico-texto: var(--azul);
+  --privado: var(--azul-noite);
+  --privado-texto: var(--branco);
+  /* listras do que é privado: a diferença não depende só da cor */
+  --privado-trama: repeating-linear-gradient(135deg, rgb(255 255 255 / 0.09) 0 4px, transparent 4px 10px);
+
+  /* ---------------------------------------------------------- categorias de notícia e tipos de evento, com letra branca */
+  --petroleo: #0f625e;
+  --vinho: #97264a;
+  --ferrugem: #a14300;
+  --grafite: #42526e;
+  --verde: #1a7544;
+
+  /* ---------------------------------------------------------- tipografia */
+  --fonte-titulo: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --fonte-texto: "Palanquin", system-ui, sans-serif;
+
+  --texto-lema: min(11vw, 4.4rem);
+  --texto-h1: clamp(2.75rem, 5.4vw, 4.75rem);
+  --texto-h2: clamp(2.25rem, 4.1vw, 3.5rem);
+  --texto-h3: clamp(1.5rem, 2.1vw, 1.875rem);
+  --texto-h4: 1.375rem;
+  --texto-h5: 1.1875rem;
+  --texto-h6: 1rem;
+  --texto-destaque: clamp(1.125rem, 1.5vw, 1.3125rem);
+  --texto-corpo: 1.0625rem;
+  --texto-pequeno: 0.9375rem;
+  --texto-legenda: 0.875rem;
+
+  --entrelinha-titulo: 1;
+  --entrelinha-subtitulo: 1.12;
+  --entrelinha-corpo: 1.6;
+  --entrelinha-tabela: 1.4;
+
+  /* ---------------------------------------------------------- espaço (base 4 px) */
+  --esp-1: 0.25rem;
+  --esp-2: 0.5rem;
+  --esp-3: 0.75rem;
+  --esp-4: 1rem;
+  --esp-5: 1.5rem;
+  --esp-6: 2rem;
+  --esp-7: 3rem;
+  --esp-8: 4rem;
+  --esp-9: 6rem;
+  --secao: clamp(4.5rem, 8vw, 7.5rem);
+
+  /* ---------------------------------------------------------- medidas */
+  --altura-topo: 76px;
+  --toque: 48px;
+  --barra: clamp(20px, 2.6vw, 36px);
+  --conteudo: 100%;
+  --lateral: 264px;
+
+  /* ---------------------------------------------------------- movimento */
+  --rapido: 0.16s;
+  --medio: 0.42s;
+  --curva: cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+@media (min-width: 992px) {
+  :root { --texto-corpo: 1.125rem; }
+}
+
+/* largura do .container do Bootstrap em cada faixa: 4 colunas no celular (duas a duas), 12 no computador */
+@media (min-width: 576px) { :root { --conteudo: 540px; } }
+@media (min-width: 768px) { :root { --conteudo: 720px; } }
+@media (min-width: 992px) { :root { --conteudo: 960px; } }
+@media (min-width: 1200px) { :root { --conteudo: 1140px; } }
+@media (min-width: 1400px) { :root { --conteudo: 1320px; } }
